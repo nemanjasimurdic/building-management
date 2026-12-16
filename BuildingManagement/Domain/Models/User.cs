@@ -34,6 +34,11 @@ public class User : ISerializable
         Role = role;
     }
 
+    public bool IsPasswordCorrect(string password)
+    {
+        return Password == password;
+    }
+
     public string[] ToCSV()
     {
         return
