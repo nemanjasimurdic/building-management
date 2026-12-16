@@ -7,14 +7,28 @@ namespace BuildingManagement.WPF.ViewModel;
 public class MainViewModel : NotifyPropertyChangedImplemented
 {
     private readonly User _user;
+    private object? _currentViewModel;
 
     public MainViewModel(User user)
     {
         _user = user;
+        ShowAllBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new AllBuildingsViewModel());
     }
+
+    public RelayCommand ShowAllBuildingsCommand { get; }
 
     public string Title => $"{_user.FirstName} {_user.LastName} - {_user.Role}";
     public bool IsResident => _user.Role == UserRole.Resident;
     public bool IsManager => _user.Role == UserRole.Manager;
     public bool IsAdministrator => _user.Role == UserRole.Administrator;
+
+    public object? CurrentViewModel
+    {
+        get => _currentViewModel;
+        set
+        {
+            _currentViewModel = value;
+            OnPropertyChanged(nameof(CurrentViewModel));
+        }
+    }
 }
