@@ -1,4 +1,5 @@
 using BuildingManagement.Applications.UtilityInterfaces;
+using BuildingManagement.Domain.Models.Enums;
 
 namespace BuildingManagement.Domain.Models;
 
@@ -23,6 +24,23 @@ public class Apartment : ISerializable
         RoomCount = roomCount;
         MaxResidentCount = maxResidentCount;
         BuildingCode = buildingCode;
+    }
+
+    public bool HasRoomCount(int roomCount)
+    {
+        return RoomCount == roomCount;
+    }
+
+    public bool HasMaxResidentCount(int maxResidentCount)
+    {
+        return MaxResidentCount == maxResidentCount;
+    }
+
+    public bool MatchesRoomAndResidentCount(int roomCount, int maxResidentCount, LogicalOperator op)
+    {
+        return op == LogicalOperator.And
+            ? HasRoomCount(roomCount) && HasMaxResidentCount(maxResidentCount)
+            : HasRoomCount(roomCount) || HasMaxResidentCount(maxResidentCount);
     }
 
     public string[] ToCSV()
