@@ -1,15 +1,20 @@
 ﻿<Window x:Class="BuildingManagement.WPF.View.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:view="clr-namespace:BuildingManagement.WPF.View"
+        xmlns:viewModel="clr-namespace:BuildingManagement.WPF.ViewModel"
         Title="{Binding Title}" Height="600" Width="900"
         FontSize="14"
         WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+        <DataTemplate DataType="{x:Type viewModel:AllBuildingsViewModel}">
+            <view:AllBuildingsView />
+        </DataTemplate>
     </Window.Resources>
     <DockPanel>
         <Menu DockPanel.Dock="Top" FontSize="14" Padding="4">
-            <MenuItem Header="All Buildings" />
+            <MenuItem Header="All Buildings" Command="{Binding ShowAllBuildingsCommand}" />
             <MenuItem Header="Search Buildings" />
 
             <MenuItem Header="Request Access"
@@ -29,6 +34,6 @@
             <MenuItem Header="Add Building"
                       Visibility="{Binding IsAdministrator, Converter={StaticResource BooleanToVisibility}}" />
         </Menu>
-        <Grid />
+        <ContentControl Content="{Binding CurrentViewModel}" />
     </DockPanel>
 </Window>
