@@ -1,4 +1,4 @@
-namespace BuildingManagement.Model.Enums;
+namespace BuildingManagement.Domain.Models.Enums;
 
 public enum RequestStatus
 {
