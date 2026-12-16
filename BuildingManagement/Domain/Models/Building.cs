@@ -33,6 +33,11 @@ public class Building : ISerializable
         Status = status;
     }
 
+    public bool IsApproved()
+    {
+        return Status == BuildingStatus.Approved;
+    }
+
     public string[] ToCSV()
     {
         return

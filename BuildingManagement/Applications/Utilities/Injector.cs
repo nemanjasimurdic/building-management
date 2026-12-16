@@ -7,7 +7,8 @@ public class Injector
 {
     private static Dictionary<Type, object> _implementations = new Dictionary<Type, object>
     {
-        { typeof(IUserRepository), new UserRepository() }
+        { typeof(IUserRepository), new UserRepository() },
+        { typeof(IBuildingRepository), new BuildingRepository() }
     };
 
     public static T CreateInstance<T>()
