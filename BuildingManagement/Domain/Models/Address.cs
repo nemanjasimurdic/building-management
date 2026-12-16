@@ -1,9 +1,15 @@
-namespace BuildingManagement.Model;
+namespace BuildingManagement.Domain.Models;
 
 public class Address
 {
     public string Street { get; set; }
     public string HouseNumber { get; set; }
+
+    public Address()
+    {
+        Street = string.Empty;
+        HouseNumber = string.Empty;
+    }
 
     public Address(string street, string houseNumber)
     {
