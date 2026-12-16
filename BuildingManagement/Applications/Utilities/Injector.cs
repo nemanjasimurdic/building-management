@@ -1,8 +1,14 @@
+using BuildingManagement.Domain.RepositoryInterfaces;
+using BuildingManagement.Repositories;
+
 namespace BuildingManagement.Applications.Utilities;
 
 public class Injector
 {
-    private static Dictionary<Type, object> _implementations = new Dictionary<Type, object>();
+    private static Dictionary<Type, object> _implementations = new Dictionary<Type, object>
+    {
+        { typeof(IUserRepository), new UserRepository() }
+    };
 
     public static T CreateInstance<T>()
     {
