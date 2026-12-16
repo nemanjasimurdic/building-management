@@ -13,9 +13,11 @@ public class MainViewModel : NotifyPropertyChangedImplemented
     {
         _user = user;
         ShowAllBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new AllBuildingsViewModel());
+        SearchBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new SearchBuildingsViewModel());
     }
 
     public RelayCommand ShowAllBuildingsCommand { get; }
+    public RelayCommand SearchBuildingsCommand { get; }
 
     public string Title => $"{_user.FirstName} {_user.LastName} - {_user.Role}";
     public bool IsResident => _user.Role == UserRole.Resident;

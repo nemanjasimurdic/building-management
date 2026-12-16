@@ -11,11 +11,14 @@
         <DataTemplate DataType="{x:Type viewModel:AllBuildingsViewModel}">
             <view:AllBuildingsView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:SearchBuildingsViewModel}">
+            <view:SearchBuildingsView />
+        </DataTemplate>
     </Window.Resources>
     <DockPanel>
         <Menu DockPanel.Dock="Top" FontSize="14" Padding="4">
             <MenuItem Header="All Buildings" Command="{Binding ShowAllBuildingsCommand}" />
-            <MenuItem Header="Search Buildings" />
+            <MenuItem Header="Search Buildings" Command="{Binding SearchBuildingsCommand}" />
 
             <MenuItem Header="Request Access"
                       Visibility="{Binding IsResident, Converter={StaticResource BooleanToVisibility}}" />

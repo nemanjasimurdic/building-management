@@ -16,4 +16,9 @@ public class Address
         Street = street;
         HouseNumber = houseNumber;
     }
+
+    public bool Matches(string query)
+    {
+        return $"{Street} {HouseNumber}".Contains(query, StringComparison.OrdinalIgnoreCase);
+    }
 }

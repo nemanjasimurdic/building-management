@@ -38,6 +38,21 @@ public class Building : ISerializable
         return Status == BuildingStatus.Approved;
     }
 
+    public bool MatchesAddress(string query)
+    {
+        return Address.Matches(query);
+    }
+
+    public bool MatchesNeighborhood(string query)
+    {
+        return Neighborhood.Contains(query, StringComparison.OrdinalIgnoreCase);
+    }
+
+    public bool HasFloorCount(int floorCount)
+    {
+        return FloorCount == floorCount;
+    }
+
     public string[] ToCSV()
     {
         return
