@@ -4,5 +4,6 @@ public enum SearchParameter
 {
     Address,
     Neighborhood,
-    FloorCount
+    FloorCount,
+    Apartments
 }

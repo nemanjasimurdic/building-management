@@ -1,6 +1,9 @@
 <UserControl x:Class="BuildingManagement.WPF.View.SearchBuildingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+    </UserControl.Resources>
     <DockPanel Margin="24">
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
             <ComboBox DockPanel.Dock="Left"
@@ -12,7 +15,37 @@
                     IsDefault="True"
                     Command="{Binding SearchCommand}"
                     Width="100" Padding="4" Margin="12,0,0,0" />
-            <TextBox Text="{Binding SearchValue, UpdateSourceTrigger=PropertyChanged}" Padding="4" />
+            <Grid>
+                <TextBox Text="{Binding SearchValue, UpdateSourceTrigger=PropertyChanged}"
+                         Visibility="{Binding IsSearchValueVisible, Converter={StaticResource BooleanToVisibility}}"
+                         Padding="4" />
+                <StackPanel Orientation="Horizontal"
+                            Visibility="{Binding IsApartmentSearch, Converter={StaticResource BooleanToVisibility}}">
+                    <ComboBox ItemsSource="{Binding ApartmentSearchModes}"
+                              SelectedItem="{Binding SelectedApartmentMode}"
+                              Width="190" Padding="4" Margin="0,0,12,0" />
+                    <StackPanel Orientation="Horizontal"
+                                Visibility="{Binding IsRoomCountVisible, Converter={StaticResource BooleanToVisibility}}">
+                        <Label Content="Rooms" Target="{Binding ElementName=RoomCountInput}"
+                               VerticalAlignment="Center" Padding="0,0,4,0" />
+                        <TextBox x:Name="RoomCountInput"
+                                 Text="{Binding RoomCountValue, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="50" Padding="4" Margin="0,0,12,0" />
+                    </StackPanel>
+                    <ComboBox ItemsSource="{Binding LogicalOperators}"
+                              SelectedItem="{Binding SelectedOperator}"
+                              Visibility="{Binding IsOperatorVisible, Converter={StaticResource BooleanToVisibility}}"
+                              Width="65" Padding="4" Margin="0,0,12,0" />
+                    <StackPanel Orientation="Horizontal"
+                                Visibility="{Binding IsResidentCountVisible, Converter={StaticResource BooleanToVisibility}}">
+                        <Label Content="Residents" Target="{Binding ElementName=ResidentCountInput}"
+                               VerticalAlignment="Center" Padding="0,0,4,0" />
+                        <TextBox x:Name="ResidentCountInput"
+                                 Text="{Binding ResidentCountValue, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="50" Padding="4" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
         </DockPanel>
         <TextBlock DockPanel.Dock="Top"
                    Text="{Binding Message}"
