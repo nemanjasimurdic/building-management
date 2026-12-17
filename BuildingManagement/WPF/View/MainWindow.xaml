@@ -14,13 +14,16 @@
         <DataTemplate DataType="{x:Type viewModel:SearchBuildingsViewModel}">
             <view:SearchBuildingsView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:CreateAccessRequestViewModel}">
+            <view:CreateAccessRequestView />
+        </DataTemplate>
     </Window.Resources>
     <DockPanel>
         <Menu DockPanel.Dock="Top" FontSize="14" Padding="4">
             <MenuItem Header="All Buildings" Command="{Binding ShowAllBuildingsCommand}" />
             <MenuItem Header="Search Buildings" Command="{Binding SearchBuildingsCommand}" />
 
-            <MenuItem Header="Request Access"
+            <MenuItem Header="Request Access" Command="{Binding ShowCreateAccessRequestCommand}"
                       Visibility="{Binding IsResident, Converter={StaticResource BooleanToVisibility}}" />
             <MenuItem Header="My Requests"
                       Visibility="{Binding IsResident, Converter={StaticResource BooleanToVisibility}}" />

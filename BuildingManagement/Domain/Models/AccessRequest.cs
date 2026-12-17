@@ -1,3 +1,4 @@
+using System.Globalization;
 using BuildingManagement.Applications.UtilityInterfaces;
 using BuildingManagement.Domain.Models.Enums;
 
@@ -49,7 +50,7 @@ public class AccessRequest : ISerializable
             ResidentJmbg ?? string.Empty,
             BuildingCode ?? string.Empty,
             ApartmentNumber.ToString(),
-            CreatedAt.ToString(),
+            CreatedAt.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
             Status.ToString(),
             RejectionReason ?? string.Empty
         ];
