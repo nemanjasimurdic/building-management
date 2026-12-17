@@ -9,7 +9,8 @@ public class Injector
     {
         { typeof(IUserRepository), new UserRepository() },
         { typeof(IBuildingRepository), new BuildingRepository() },
-        { typeof(IApartmentRepository), new ApartmentRepository() }
+        { typeof(IApartmentRepository), new ApartmentRepository() },
+        { typeof(IAccessRequestRepository), new AccessRequestRepository() }
     };
 
     public static T CreateInstance<T>()
