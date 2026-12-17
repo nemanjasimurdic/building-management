@@ -1,0 +1,46 @@
+<Window x:Class="BuildingManagement.WPF.View.ResidentRegistrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Register" Height="580" Width="360"
+        FontSize="14"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="24">
+        <TextBlock Text="Register" FontSize="24" FontWeight="Bold" Margin="0,0,0,12" />
+
+        <Label Content="JMBG" Target="{Binding ElementName=JmbgInput}" Padding="0,0,0,4" />
+        <TextBox x:Name="JmbgInput"
+                 Text="{Binding NewUser.Jmbg, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="4" Margin="0,0,0,12" />
+
+        <Label Content="Email" Target="{Binding ElementName=EmailInput}" Padding="0,0,0,4" />
+        <TextBox x:Name="EmailInput"
+                 Text="{Binding NewUser.Email, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="4" Margin="0,0,0,12" />
+
+        <Label Content="First name" Target="{Binding ElementName=FirstNameInput}" Padding="0,0,0,4" />
+        <TextBox x:Name="FirstNameInput"
+                 Text="{Binding NewUser.FirstName, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="4" Margin="0,0,0,12" />
+
+        <Label Content="Last name" Target="{Binding ElementName=LastNameInput}" Padding="0,0,0,4" />
+        <TextBox x:Name="LastNameInput"
+                 Text="{Binding NewUser.LastName, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="4" Margin="0,0,0,12" />
+
+        <Label Content="Phone number" Target="{Binding ElementName=PhoneNumberInput}" Padding="0,0,0,4" />
+        <TextBox x:Name="PhoneNumberInput"
+                 Text="{Binding NewUser.PhoneNumber, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="4" Margin="0,0,0,12" />
+
+        <Label Content="Password" Target="{Binding ElementName=PasswordInput}" Padding="0,0,0,4" />
+        <PasswordBox x:Name="PasswordInput" Padding="4" Margin="0,0,0,12" />
+
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap"
+                   MinHeight="20" Margin="0,0,0,12" />
+
+        <Button Content="Register" IsDefault="True" Padding="4"
+                CommandParameter="{Binding ElementName=PasswordInput}"
+                Command="{Binding RegisterCommand}" />
+    </StackPanel>
+</Window>
