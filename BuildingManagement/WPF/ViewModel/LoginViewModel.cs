@@ -10,6 +10,7 @@ public class LoginViewModel : NotifyPropertyChangedImplemented
     private readonly UserService _userService = new();
     private string _email = string.Empty;
     private string _errorMessage = string.Empty;
+    private string _successMessage = string.Empty;
 
     public event Action<User>? LoginSucceeded;
 
@@ -40,9 +41,26 @@ public class LoginViewModel : NotifyPropertyChangedImplemented
         }
     }
 
+    public string SuccessMessage
+    {
+        get => _successMessage;
+        set
+        {
+            _successMessage = value;
+            OnPropertyChanged(nameof(SuccessMessage));
+        }
+    }
+
+    public void ShowRegistrationSuccess()
+    {
+        SuccessMessage = "Registration successful.";
+        ErrorMessage = string.Empty;
+    }
+
     private void Login(PasswordBox passwordBox)
     {
         ErrorMessage = string.Empty;
+        SuccessMessage = string.Empty;
         User user;
         try
         {

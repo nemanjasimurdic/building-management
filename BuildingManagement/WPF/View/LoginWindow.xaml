@@ -1,7 +1,7 @@
 <Window x:Class="BuildingManagement.WPF.View.LoginWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Login" Height="320" Width="360"
+        Title="Login" Height="400" Width="360"
         FontSize="14"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen">
@@ -18,9 +18,12 @@
 
         <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap"
                    MinHeight="20" Margin="0,0,0,12" />
+        <TextBlock Text="{Binding SuccessMessage}" Foreground="Green" TextWrapping="Wrap"
+                   MinHeight="20" Margin="0,0,0,12" />
 
-        <Button Content="Login" IsDefault="True" Padding="4"
+        <Button Content="Login" IsDefault="True" Padding="4" Margin="0,0,0,12"
                 CommandParameter="{Binding ElementName=PasswordInput}"
                 Command="{Binding LoginCommand}" />
+        <Button Content="Register" Padding="4" Click="OpenRegisterWindow" />
     </StackPanel>
 </Window>

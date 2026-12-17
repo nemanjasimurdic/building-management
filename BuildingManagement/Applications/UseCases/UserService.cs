@@ -1,5 +1,6 @@
 using BuildingManagement.Applications.Utilities;
 using BuildingManagement.Domain.Models;
+using BuildingManagement.Domain.Models.Enums;
 using BuildingManagement.Domain.RepositoryInterfaces;
 
 namespace BuildingManagement.Applications.UseCases;
@@ -18,6 +19,16 @@ public class UserService : IUserRepository
         return _repository.GetByEmail(email);
     }
 
+    public User? GetByJmbg(string jmbg)
+    {
+        return _repository.GetByJmbg(jmbg);
+    }
+
+    public void Add(User user)
+    {
+        _repository.Add(user);
+    }
+
     public User Login(string email, string password)
     {
         User? user = GetByEmail(email);
@@ -26,5 +37,24 @@ public class UserService : IUserRepository
             throw new InvalidOperationException("Invalid email or password.");
         }
         return user;
+    }
+
+    public void RegisterResident(User user)
+    {
+        EnsureUserIsUnique(user);
+        user.Role = UserRole.Resident;
+        Add(user);
+    }
+
+    private void EnsureUserIsUnique(User user)
+    {
+        if (GetByJmbg(user.Jmbg) != null)
+        {
+            throw new InvalidOperationException("A user with this JMBG already exists.");
+        }
+        if (GetByEmail(user.Email) != null)
+        {
+            throw new InvalidOperationException("A user with this email already exists.");
+        }
     }
 }
