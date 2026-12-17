@@ -31,6 +31,16 @@ public class AccessRequest : ISerializable
         RejectionReason = rejectionReason;
     }
 
+    public bool IsPending()
+    {
+        return Status == RequestStatus.Pending;
+    }
+
+    public bool IsApproved()
+    {
+        return Status == RequestStatus.Approved;
+    }
+
     public string[] ToCSV()
     {
         return
