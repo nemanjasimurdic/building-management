@@ -2,6 +2,7 @@ using BuildingManagement.Applications.Utilities;
 using BuildingManagement.Domain.Models;
 using BuildingManagement.Domain.Models.Enums;
 using BuildingManagement.Domain.RepositoryInterfaces;
+using BuildingManagement.WPF.DTOs;
 
 namespace BuildingManagement.Applications.UseCases;
 
@@ -24,6 +25,18 @@ public class AccessRequestService : IAccessRequestRepository
     public void Add(AccessRequest request)
     {
         _repository.Add(request);
+    }
+
+    public List<AccessRequest> GetByResidentJmbg(string residentJmbg, RequestStatus? status)
+    {
+        return GetAll()
+            .Where(request => request.ResidentJmbg == residentJmbg && MatchesStatus(request, status))
+            .ToList();
+    }
+
+    public List<AccessRequestDTO> GetByResidentJmbgDTO(string residentJmbg, RequestStatus? status)
+    {
+        return ToDTOs(GetByResidentJmbg(residentJmbg, status));
     }
 
     public bool IsApartmentOccupied(string buildingCode, int apartmentNumber)
@@ -61,5 +74,15 @@ public class AccessRequestService : IAccessRequestRepository
     private IEnumerable<AccessRequest> GetApartmentRequests(string buildingCode, int apartmentNumber)
     {
         return GetAll().Where(request => request.BuildingCode == buildingCode && request.ApartmentNumber == apartmentNumber);
+    }
+
+    private static bool MatchesStatus(AccessRequest request, RequestStatus? status)
+    {
+        return status == null || request.Status == status;
+    }
+
+    private static List<AccessRequestDTO> ToDTOs(List<AccessRequest> requests)
+    {
+        return requests.Select(request => new AccessRequestDTO(request)).ToList();
     }
 }

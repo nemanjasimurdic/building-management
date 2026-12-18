@@ -15,11 +15,13 @@ public class MainViewModel : NotifyPropertyChangedImplemented
         ShowAllBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new AllBuildingsViewModel());
         SearchBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new SearchBuildingsViewModel());
         ShowCreateAccessRequestCommand = new RelayCommand(_ => CurrentViewModel = new CreateAccessRequestViewModel(_user));
+        ShowResidentAccessRequestsCommand = new RelayCommand(_ => CurrentViewModel = new ResidentAccessRequestsViewModel(_user));
     }
 
     public RelayCommand ShowAllBuildingsCommand { get; }
     public RelayCommand SearchBuildingsCommand { get; }
     public RelayCommand ShowCreateAccessRequestCommand { get; }
+    public RelayCommand ShowResidentAccessRequestsCommand { get; }
 
     public string Title => $"{_user.FirstName} {_user.LastName} - {_user.Role}";
     public bool IsResident => _user.Role == UserRole.Resident;
