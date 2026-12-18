@@ -5,6 +5,7 @@ namespace BuildingManagement.WPF.DTOs;
 
 public class AccessRequestDTO
 {
+    public Guid Id { get; set; }
     public string BuildingCode { get; set; }
     public int ApartmentNumber { get; set; }
     public DateTime CreatedAt { get; set; }
@@ -13,6 +14,7 @@ public class AccessRequestDTO
 
     public AccessRequestDTO(AccessRequest request)
     {
+        Id = request.Id;
         BuildingCode = request.BuildingCode;
         ApartmentNumber = request.ApartmentNumber;
         CreatedAt = request.CreatedAt;

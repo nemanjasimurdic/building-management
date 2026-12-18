@@ -27,6 +27,22 @@ public class AccessRequestService : IAccessRequestRepository
         _repository.Add(request);
     }
 
+    public void Delete(Guid id)
+    {
+        _repository.Delete(id);
+    }
+
+    public void Withdraw(Guid id)
+    {
+        AccessRequest request = FindById(id)
+            ?? throw new InvalidOperationException("Access request does not exist.");
+        if (!request.IsPending())
+        {
+            throw new InvalidOperationException("Only a pending request can be withdrawn.");
+        }
+        Delete(id);
+    }
+
     public List<AccessRequest> GetByResidentJmbg(string residentJmbg, RequestStatus? status)
     {
         return GetAll()
@@ -74,6 +90,11 @@ public class AccessRequestService : IAccessRequestRepository
     private IEnumerable<AccessRequest> GetApartmentRequests(string buildingCode, int apartmentNumber)
     {
         return GetAll().Where(request => request.BuildingCode == buildingCode && request.ApartmentNumber == apartmentNumber);
+    }
+
+    private AccessRequest? FindById(Guid id)
+    {
+        return GetAll().FirstOrDefault(request => request.Id == id);
     }
 
     private static bool MatchesStatus(AccessRequest request, RequestStatus? status)
