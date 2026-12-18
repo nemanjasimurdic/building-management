@@ -1,3 +1,4 @@
+using System.Windows;
 using BuildingManagement.Applications.UseCases;
 using BuildingManagement.Applications.Utilities;
 using BuildingManagement.Domain.Models;
@@ -12,12 +13,17 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
     private readonly string _residentJmbg;
     private List<AccessRequestDTO> _requests;
     private RequestStatusFilter _selectedStatusFilter = RequestStatusFilter.All;
+    private AccessRequestDTO? _selectedRequest;
+    private string _errorMessage = string.Empty;
 
     public ResidentAccessRequestsViewModel(User user)
     {
         _residentJmbg = user.Jmbg;
         _requests = LoadRequests();
+        WithdrawCommand = new RelayCommand(_ => Withdraw(), _ => CanWithdraw());
     }
+
+    public RelayCommand WithdrawCommand { get; }
 
     public RequestStatusFilter[] StatusFilters { get; } = Enum.GetValues<RequestStatusFilter>();
 
@@ -39,6 +45,64 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
             _selectedStatusFilter = value;
             OnPropertyChanged(nameof(SelectedStatusFilter));
             Requests = LoadRequests();
+        }
+    }
+
+    public AccessRequestDTO? SelectedRequest
+    {
+        get => _selectedRequest;
+        set
+        {
+            _selectedRequest = value;
+            OnPropertyChanged(nameof(SelectedRequest));
+        }
+    }
+
+    public string ErrorMessage
+    {
+        get => _errorMessage;
+        set
+        {
+            _errorMessage = value;
+            OnPropertyChanged(nameof(ErrorMessage));
+        }
+    }
+
+    private bool CanWithdraw()
+    {
+        return SelectedRequest != null && SelectedRequest.Status == RequestStatus.Pending;
+    }
+
+    private void Withdraw()
+    {
+        ErrorMessage = string.Empty;
+        if (SelectedRequest == null || !ConfirmWithdrawal())
+        {
+            return;
+        }
+        WithdrawRequest(SelectedRequest.Id);
+    }
+
+    private static bool ConfirmWithdrawal()
+    {
+        MessageBoxResult result = MessageBox.Show(
+            "Are you sure you want to withdraw this request?",
+            "Withdraw request",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+        return result == MessageBoxResult.Yes;
+    }
+
+    private void WithdrawRequest(Guid id)
+    {
+        try
+        {
+            _accessRequestService.Withdraw(id);
+            Requests = LoadRequests();
+        }
+        catch (InvalidOperationException exception)
+        {
+            ErrorMessage = exception.Message;
         }
     }
 

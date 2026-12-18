@@ -27,4 +27,10 @@ public class AccessRequestRepository : IAccessRequestRepository
         _requests.Add(request);
         _serializer.ToCSV(FilePath, _requests);
     }
+
+    public void Delete(Guid id)
+    {
+        _requests.RemoveAll(request => request.Id == id);
+        _serializer.ToCSV(FilePath, _requests);
+    }
 }

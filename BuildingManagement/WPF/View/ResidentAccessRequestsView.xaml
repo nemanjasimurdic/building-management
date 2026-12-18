@@ -10,7 +10,14 @@
                       SelectedItem="{Binding SelectedStatusFilter}"
                       Width="140" Padding="4" />
         </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" />
+            <Button Content="Withdraw" Command="{Binding WithdrawCommand}"
+                    HorizontalAlignment="Left" Width="100" Padding="4" Margin="0,12,0,0" />
+        </StackPanel>
         <DataGrid ItemsSource="{Binding Requests}"
+                  SelectedItem="{Binding SelectedRequest}"
+                  SelectionMode="Single"
                   AutoGenerateColumns="False"
                   IsReadOnly="True">
             <DataGrid.Columns>

@@ -6,4 +6,5 @@ public interface IAccessRequestRepository
 {
     List<AccessRequest> GetAll();
     void Add(AccessRequest request);
+    void Delete(Guid id);
 }
