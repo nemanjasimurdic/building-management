@@ -108,17 +108,6 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
 
     private List<ResidentAccessRequestDTO> LoadRequests()
     {
-        return _accessRequestService.GetByResidentJmbgDTO(_residentJmbg, ToRequestStatus(SelectedStatusFilter));
-    }
-
-    private static RequestStatus? ToRequestStatus(RequestStatusFilter filter)
-    {
-        return filter switch
-        {
-            RequestStatusFilter.Pending => RequestStatus.Pending,
-            RequestStatusFilter.Approved => RequestStatus.Approved,
-            RequestStatusFilter.Rejected => RequestStatus.Rejected,
-            _ => null
-        };
+        return _accessRequestService.GetByResidentJmbgDTO(_residentJmbg, SelectedStatusFilter.ToRequestStatus());
     }
 }
