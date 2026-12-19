@@ -54,7 +54,7 @@ public class AccessRequestService : IAccessRequestRepository
             .ToList();
     }
 
-    public List<AccessRequestDTO> GetByResidentJmbgDTO(string residentJmbg, RequestStatus? status)
+    public List<ResidentAccessRequestDTO> GetByResidentJmbgDTO(string residentJmbg, RequestStatus? status)
     {
         return ToDTOs(GetByResidentJmbg(residentJmbg, status));
     }
@@ -141,8 +141,8 @@ public class AccessRequestService : IAccessRequestRepository
         return new ManagerAccessRequestDTO(request, resident);
     }
 
-    private static List<AccessRequestDTO> ToDTOs(List<AccessRequest> requests)
+    private static List<ResidentAccessRequestDTO> ToDTOs(List<AccessRequest> requests)
     {
-        return requests.Select(request => new AccessRequestDTO(request)).ToList();
+        return requests.Select(request => new ResidentAccessRequestDTO(request)).ToList();
     }
 }

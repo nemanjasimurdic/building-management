@@ -3,7 +3,7 @@ using BuildingManagement.Domain.Models.Enums;
 
 namespace BuildingManagement.WPF.DTOs;
 
-public class AccessRequestDTO
+public class ResidentAccessRequestDTO
 {
     public Guid Id { get; set; }
     public string BuildingCode { get; set; }
@@ -12,7 +12,7 @@ public class AccessRequestDTO
     public RequestStatus Status { get; set; }
     public string RejectionReason { get; set; }
 
-    public AccessRequestDTO(AccessRequest request)
+    public ResidentAccessRequestDTO(AccessRequest request)
     {
         Id = request.Id;
         BuildingCode = request.BuildingCode;
