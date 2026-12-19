@@ -20,6 +20,9 @@
         <DataTemplate DataType="{x:Type viewModel:ResidentAccessRequestsViewModel}">
             <view:ResidentAccessRequestsView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:ManagerAccessRequestsViewModel}">
+            <view:ManagerAccessRequestsView />
+        </DataTemplate>
     </Window.Resources>
     <DockPanel>
         <Menu DockPanel.Dock="Top" FontSize="14" Padding="4">
@@ -31,7 +34,7 @@
             <MenuItem Header="My Requests" Command="{Binding ShowResidentAccessRequestsCommand}"
                       Visibility="{Binding IsResident, Converter={StaticResource BooleanToVisibility}}" />
 
-            <MenuItem Header="Access Requests"
+            <MenuItem Header="Access Requests" Command="{Binding ShowManagerAccessRequestsCommand}"
                       Visibility="{Binding IsManager, Converter={StaticResource BooleanToVisibility}}" />
             <MenuItem Header="My Buildings"
                       Visibility="{Binding IsManager, Converter={StaticResource BooleanToVisibility}}" />
