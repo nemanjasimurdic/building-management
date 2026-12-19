@@ -16,12 +16,14 @@ public class MainViewModel : NotifyPropertyChangedImplemented
         SearchBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new SearchBuildingsViewModel());
         ShowCreateAccessRequestCommand = new RelayCommand(_ => CurrentViewModel = new CreateAccessRequestViewModel(_user));
         ShowResidentAccessRequestsCommand = new RelayCommand(_ => CurrentViewModel = new ResidentAccessRequestsViewModel(_user));
+        ShowManagerAccessRequestsCommand = new RelayCommand(_ => CurrentViewModel = new ManagerAccessRequestsViewModel(_user));
     }
 
     public RelayCommand ShowAllBuildingsCommand { get; }
     public RelayCommand SearchBuildingsCommand { get; }
     public RelayCommand ShowCreateAccessRequestCommand { get; }
     public RelayCommand ShowResidentAccessRequestsCommand { get; }
+    public RelayCommand ShowManagerAccessRequestsCommand { get; }
 
     public string Title => $"{_user.FirstName} {_user.LastName} - {_user.Role}";
     public bool IsResident => _user.Role == UserRole.Resident;

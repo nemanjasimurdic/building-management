@@ -11,9 +11,9 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
 {
     private readonly AccessRequestService _accessRequestService = new();
     private readonly string _residentJmbg;
-    private List<AccessRequestDTO> _requests;
+    private List<ResidentAccessRequestDTO> _requests;
     private RequestStatusFilter _selectedStatusFilter = RequestStatusFilter.All;
-    private AccessRequestDTO? _selectedRequest;
+    private ResidentAccessRequestDTO? _selectedRequest;
     private string _errorMessage = string.Empty;
 
     public ResidentAccessRequestsViewModel(User user)
@@ -27,7 +27,7 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
 
     public RequestStatusFilter[] StatusFilters { get; } = Enum.GetValues<RequestStatusFilter>();
 
-    public List<AccessRequestDTO> Requests
+    public List<ResidentAccessRequestDTO> Requests
     {
         get => _requests;
         set
@@ -48,7 +48,7 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
         }
     }
 
-    public AccessRequestDTO? SelectedRequest
+    public ResidentAccessRequestDTO? SelectedRequest
     {
         get => _selectedRequest;
         set
@@ -106,19 +106,8 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
         }
     }
 
-    private List<AccessRequestDTO> LoadRequests()
+    private List<ResidentAccessRequestDTO> LoadRequests()
     {
-        return _accessRequestService.GetByResidentJmbgDTO(_residentJmbg, ToRequestStatus(SelectedStatusFilter));
-    }
-
-    private static RequestStatus? ToRequestStatus(RequestStatusFilter filter)
-    {
-        return filter switch
-        {
-            RequestStatusFilter.Pending => RequestStatus.Pending,
-            RequestStatusFilter.Approved => RequestStatus.Approved,
-            RequestStatusFilter.Rejected => RequestStatus.Rejected,
-            _ => null
-        };
+        return _accessRequestService.GetByResidentJmbgDTO(_residentJmbg, SelectedStatusFilter.ToRequestStatus());
     }
 }

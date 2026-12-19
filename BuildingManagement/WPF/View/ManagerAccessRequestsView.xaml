@@ -1,0 +1,26 @@
+<UserControl x:Class="BuildingManagement.WPF.View.ManagerAccessRequestsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+            <Label Content="Status" Target="{Binding ElementName=StatusFilterInput}"
+                   VerticalAlignment="Center" Padding="0,0,4,0" />
+            <ComboBox x:Name="StatusFilterInput"
+                      ItemsSource="{Binding StatusFilters}"
+                      SelectedItem="{Binding SelectedStatusFilter}"
+                      Width="140" Padding="4" />
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Requests}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Building Code" Binding="{Binding BuildingCode}" />
+                <DataGridTextColumn Header="Resident" Binding="{Binding ResidentName}" Width="*" />
+                <DataGridTextColumn Header="JMBG" Binding="{Binding ResidentJmbg}" />
+                <DataGridTextColumn Header="Apartment" Binding="{Binding ApartmentNumber}" />
+                <DataGridTextColumn Header="Created" Binding="{Binding CreatedAt, StringFormat='yyyy-MM-dd HH:mm'}" />
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
