@@ -36,6 +36,11 @@ public class AccessRequestService : IAccessRequestRepository
         _repository.Delete(id);
     }
 
+    public void Update(AccessRequest request)
+    {
+        _repository.Update(request);
+    }
+
     public void Withdraw(Guid id)
     {
         AccessRequest request = FindById(id)
@@ -45,6 +50,22 @@ public class AccessRequestService : IAccessRequestRepository
             throw new InvalidOperationException("Only a pending request can be withdrawn.");
         }
         Delete(id);
+    }
+
+    public void Approve(Guid id)
+    {
+        AccessRequest request = FindById(id)
+            ?? throw new InvalidOperationException("Access request does not exist.");
+        request.Approve();
+        Update(request);
+    }
+
+    public void Reject(Guid id, string rejectionReason)
+    {
+        AccessRequest request = FindById(id)
+            ?? throw new InvalidOperationException("Access request does not exist.");
+        request.Reject(rejectionReason);
+        Update(request);
     }
 
     public List<AccessRequest> GetByResidentJmbg(string residentJmbg, RequestStatus? status)
@@ -70,6 +91,18 @@ public class AccessRequestService : IAccessRequestRepository
     public List<ManagerAccessRequestDTO> GetByManagerJmbgDTO(string managerJmbg, RequestStatus? status)
     {
         return GetByManagerJmbg(managerJmbg, status).Select(ToManagerDTO).ToList();
+    }
+
+    public List<AccessRequest> GetByBuildingCode(string buildingCode, RequestStatus? status)
+    {
+        return GetAll()
+            .Where(request => request.BuildingCode == buildingCode && MatchesManagerStatus(request, status))
+            .ToList();
+    }
+
+    public List<ManagerAccessRequestDTO> GetByBuildingCodeDTO(string buildingCode, RequestStatus? status)
+    {
+        return GetByBuildingCode(buildingCode, status).Select(ToManagerDTO).ToList();
     }
 
     public bool IsApartmentOccupied(string buildingCode, int apartmentNumber)

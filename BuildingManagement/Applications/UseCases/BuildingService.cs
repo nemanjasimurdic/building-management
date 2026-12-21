@@ -37,6 +37,11 @@ public class BuildingService : IBuildingRepository
         return ToDTOs(GetAllApproved(sortByFloorCount));
     }
 
+    public List<Building> GetApprovedByManagerJmbg(string managerJmbg)
+    {
+        return SearchApproved(building => building.ManagerJmbg == managerJmbg);
+    }
+
     public List<Building> SearchByAddress(string query)
     {
         return SearchApproved(building => building.MatchesAddress(query));

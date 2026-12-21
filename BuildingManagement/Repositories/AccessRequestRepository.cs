@@ -33,4 +33,14 @@ public class AccessRequestRepository : IAccessRequestRepository
         _requests.RemoveAll(request => request.Id == id);
         _serializer.ToCSV(FilePath, _requests);
     }
+
+    public void Update(AccessRequest request)
+    {
+        int index = _requests.FindIndex(stored => stored.Id == request.Id);
+        if (index >= 0)
+        {
+            _requests[index] = request;
+        }
+        _serializer.ToCSV(FilePath, _requests);
+    }
 }
