@@ -22,6 +22,27 @@ public class BuildingService : IBuildingRepository
         return _repository.GetAll();
     }
 
+    public void Update(Building building)
+    {
+        _repository.Update(building);
+    }
+
+    public void Approve(string buildingCode)
+    {
+        Building building = FindByCode(buildingCode)
+            ?? throw new InvalidOperationException("Building does not exist.");
+        building.Approve();
+        Update(building);
+    }
+
+    public void Reject(string buildingCode)
+    {
+        Building building = FindByCode(buildingCode)
+            ?? throw new InvalidOperationException("Building does not exist.");
+        building.Reject();
+        Update(building);
+    }
+
     public List<Building> GetAllApproved(bool sortByFloorCount)
     {
         IEnumerable<Building> approvedBuildings = GetAll().Where(building => building.IsApproved());
@@ -40,6 +61,19 @@ public class BuildingService : IBuildingRepository
     public List<Building> GetApprovedByManagerJmbg(string managerJmbg)
     {
         return SearchApproved(building => building.ManagerJmbg == managerJmbg);
+    }
+
+    public List<Building> GetByManagerJmbg(string managerJmbg)
+    {
+        return GetAll()
+            .Where(building => building.ManagerJmbg == managerJmbg)
+            .Where(building => building.Status == BuildingStatus.Pending || building.Status == BuildingStatus.Approved)
+            .ToList();
+    }
+
+    public List<ManagerBuildingDTO> GetByManagerJmbgDTO(string managerJmbg)
+    {
+        return ToManagerDTOs(GetByManagerJmbg(managerJmbg));
     }
 
     public List<Building> SearchByAddress(string query)
@@ -102,6 +136,11 @@ public class BuildingService : IBuildingRepository
         return ToDTOs(SearchByRoomAndResidentCount(roomCount, maxResidentCount, op));
     }
 
+    private Building? FindByCode(string buildingCode)
+    {
+        return GetAll().FirstOrDefault(building => building.Code == buildingCode);
+    }
+
     private List<Building> SearchApproved(Func<Building, bool> condition)
     {
         return GetAllApproved(sortByFloorCount: false).Where(condition).ToList();
@@ -119,5 +158,10 @@ public class BuildingService : IBuildingRepository
     private static List<BuildingDTO> ToDTOs(List<Building> buildings)
     {
         return buildings.Select(building => new BuildingDTO(building)).ToList();
+    }
+
+    private static List<ManagerBuildingDTO> ToManagerDTOs(List<Building> buildings)
+    {
+        return buildings.Select(building => new ManagerBuildingDTO(building)).ToList();
     }
 }

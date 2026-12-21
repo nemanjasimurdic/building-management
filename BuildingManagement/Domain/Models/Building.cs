@@ -38,6 +38,24 @@ public class Building : ISerializable
         return Status == BuildingStatus.Approved;
     }
 
+    public void Approve()
+    {
+        if (Status != BuildingStatus.Pending)
+        {
+            throw new InvalidOperationException("Only a pending building can be approved.");
+        }
+        Status = BuildingStatus.Approved;
+    }
+
+    public void Reject()
+    {
+        if (Status != BuildingStatus.Pending)
+        {
+            throw new InvalidOperationException("Only a pending building can be rejected.");
+        }
+        Status = BuildingStatus.Rejected;
+    }
+
     public bool MatchesAddress(string query)
     {
         return Address.Matches(query);
