@@ -42,6 +42,29 @@ public class AccessRequest : ISerializable
         return Status == RequestStatus.Approved;
     }
 
+    public void Approve()
+    {
+        if (!IsPending())
+        {
+            throw new InvalidOperationException("Only a pending request can be approved.");
+        }
+        Status = RequestStatus.Approved;
+    }
+
+    public void Reject(string rejectionReason)
+    {
+        if (!IsPending())
+        {
+            throw new InvalidOperationException("Only a pending request can be rejected.");
+        }
+        if (string.IsNullOrWhiteSpace(rejectionReason))
+        {
+            throw new InvalidOperationException("Rejection reason is required.");
+        }
+        Status = RequestStatus.Rejected;
+        RejectionReason = rejectionReason.Trim();
+    }
+
     public string[] ToCSV()
     {
         return

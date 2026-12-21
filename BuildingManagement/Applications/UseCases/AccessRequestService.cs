@@ -36,6 +36,11 @@ public class AccessRequestService : IAccessRequestRepository
         _repository.Delete(id);
     }
 
+    public void Update(AccessRequest request)
+    {
+        _repository.Update(request);
+    }
+
     public void Withdraw(Guid id)
     {
         AccessRequest request = FindById(id)
@@ -45,6 +50,22 @@ public class AccessRequestService : IAccessRequestRepository
             throw new InvalidOperationException("Only a pending request can be withdrawn.");
         }
         Delete(id);
+    }
+
+    public void Approve(Guid id)
+    {
+        AccessRequest request = FindById(id)
+            ?? throw new InvalidOperationException("Access request does not exist.");
+        request.Approve();
+        Update(request);
+    }
+
+    public void Reject(Guid id, string rejectionReason)
+    {
+        AccessRequest request = FindById(id)
+            ?? throw new InvalidOperationException("Access request does not exist.");
+        request.Reject(rejectionReason);
+        Update(request);
     }
 
     public List<AccessRequest> GetByResidentJmbg(string residentJmbg, RequestStatus? status)
