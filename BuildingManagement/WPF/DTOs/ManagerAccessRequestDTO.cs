@@ -5,6 +5,7 @@ namespace BuildingManagement.WPF.DTOs;
 
 public class ManagerAccessRequestDTO
 {
+    public Guid Id { get; set; }
     public string BuildingCode { get; set; }
     public string ResidentName { get; set; }
     public string ResidentJmbg { get; set; }
@@ -14,6 +15,7 @@ public class ManagerAccessRequestDTO
 
     public ManagerAccessRequestDTO(AccessRequest request, User resident)
     {
+        Id = request.Id;
         BuildingCode = request.BuildingCode;
         ResidentName = $"{resident.FirstName} {resident.LastName}";
         ResidentJmbg = request.ResidentJmbg;

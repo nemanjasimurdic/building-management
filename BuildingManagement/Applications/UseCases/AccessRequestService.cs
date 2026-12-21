@@ -72,6 +72,18 @@ public class AccessRequestService : IAccessRequestRepository
         return GetByManagerJmbg(managerJmbg, status).Select(ToManagerDTO).ToList();
     }
 
+    public List<AccessRequest> GetByBuildingCode(string buildingCode, RequestStatus? status)
+    {
+        return GetAll()
+            .Where(request => request.BuildingCode == buildingCode && MatchesManagerStatus(request, status))
+            .ToList();
+    }
+
+    public List<ManagerAccessRequestDTO> GetByBuildingCodeDTO(string buildingCode, RequestStatus? status)
+    {
+        return GetByBuildingCode(buildingCode, status).Select(ToManagerDTO).ToList();
+    }
+
     public bool IsApartmentOccupied(string buildingCode, int apartmentNumber)
     {
         return GetApartmentRequests(buildingCode, apartmentNumber).Any(request => request.IsApproved());
