@@ -9,6 +9,12 @@
                       ItemsSource="{Binding StatusFilters}"
                       SelectedItem="{Binding SelectedStatusFilter}"
                       Width="140" Padding="4" />
+            <Label Content="Building" Target="{Binding ElementName=BuildingFilterInput}"
+                   VerticalAlignment="Center" Padding="16,0,4,0" />
+            <ComboBox x:Name="BuildingFilterInput"
+                      ItemsSource="{Binding BuildingFilters}"
+                      SelectedItem="{Binding SelectedBuildingFilter}"
+                      Width="140" Padding="4" />
         </StackPanel>
         <DataGrid ItemsSource="{Binding Requests}"
                   AutoGenerateColumns="False"
