@@ -42,6 +42,19 @@ public class BuildingService : IBuildingRepository
         return SearchApproved(building => building.ManagerJmbg == managerJmbg);
     }
 
+    public List<Building> GetByManagerJmbg(string managerJmbg)
+    {
+        return GetAll()
+            .Where(building => building.ManagerJmbg == managerJmbg)
+            .Where(building => building.Status == BuildingStatus.Pending || building.Status == BuildingStatus.Approved)
+            .ToList();
+    }
+
+    public List<ManagerBuildingDTO> GetByManagerJmbgDTO(string managerJmbg)
+    {
+        return ToManagerDTOs(GetByManagerJmbg(managerJmbg));
+    }
+
     public List<Building> SearchByAddress(string query)
     {
         return SearchApproved(building => building.MatchesAddress(query));
@@ -119,5 +132,10 @@ public class BuildingService : IBuildingRepository
     private static List<BuildingDTO> ToDTOs(List<Building> buildings)
     {
         return buildings.Select(building => new BuildingDTO(building)).ToList();
+    }
+
+    private static List<ManagerBuildingDTO> ToManagerDTOs(List<Building> buildings)
+    {
+        return buildings.Select(building => new ManagerBuildingDTO(building)).ToList();
     }
 }
