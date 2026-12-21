@@ -65,7 +65,7 @@ public class ResidentRegistrationViewModel : NotifyPropertyChangedImplemented
 
     private bool HasForbiddenCharacter()
     {
-        return GetFieldValues().Any(value => value.Contains('|'));
+        return GetFieldValues().Any(FieldValidator.HasForbiddenCharacter);
     }
 
     private string[] GetFieldValues()

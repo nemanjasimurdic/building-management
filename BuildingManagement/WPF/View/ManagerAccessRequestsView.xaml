@@ -16,7 +16,28 @@
                       SelectedItem="{Binding SelectedBuildingFilter}"
                       Width="140" Padding="4" />
         </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Label Content="Rejection reason" Target="{Binding ElementName=RejectionReasonInput}"
+                       VerticalAlignment="Center" Padding="0,0,4,0" />
+                <TextBox x:Name="RejectionReasonInput"
+                         Text="{Binding RejectionReason, UpdateSourceTrigger=PropertyChanged}"
+                         Width="300" Padding="4" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding SuccessMessage}" Foreground="Green" TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <Button Content="Approve" Command="{Binding ApproveCommand}"
+                        Width="100" Padding="4" Margin="0,0,12,0" />
+                <Button Content="Reject" Command="{Binding RejectCommand}"
+                        Width="100" Padding="4" />
+            </StackPanel>
+        </StackPanel>
         <DataGrid ItemsSource="{Binding Requests}"
+                  SelectedItem="{Binding SelectedRequest}"
+                  SelectionMode="Single"
                   AutoGenerateColumns="False"
                   IsReadOnly="True">
             <DataGrid.Columns>
