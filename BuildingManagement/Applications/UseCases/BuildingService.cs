@@ -22,6 +22,27 @@ public class BuildingService : IBuildingRepository
         return _repository.GetAll();
     }
 
+    public void Update(Building building)
+    {
+        _repository.Update(building);
+    }
+
+    public void Approve(string buildingCode)
+    {
+        Building building = FindByCode(buildingCode)
+            ?? throw new InvalidOperationException("Building does not exist.");
+        building.Approve();
+        Update(building);
+    }
+
+    public void Reject(string buildingCode)
+    {
+        Building building = FindByCode(buildingCode)
+            ?? throw new InvalidOperationException("Building does not exist.");
+        building.Reject();
+        Update(building);
+    }
+
     public List<Building> GetAllApproved(bool sortByFloorCount)
     {
         IEnumerable<Building> approvedBuildings = GetAll().Where(building => building.IsApproved());
@@ -113,6 +134,11 @@ public class BuildingService : IBuildingRepository
     public List<BuildingDTO> SearchByRoomAndResidentCountDTO(int roomCount, int maxResidentCount, LogicalOperator op)
     {
         return ToDTOs(SearchByRoomAndResidentCount(roomCount, maxResidentCount, op));
+    }
+
+    private Building? FindByCode(string buildingCode)
+    {
+        return GetAll().FirstOrDefault(building => building.Code == buildingCode);
     }
 
     private List<Building> SearchApproved(Func<Building, bool> condition)
