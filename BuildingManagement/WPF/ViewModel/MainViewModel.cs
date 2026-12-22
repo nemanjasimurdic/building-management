@@ -20,6 +20,7 @@ public class MainViewModel : NotifyPropertyChangedImplemented
         ShowManagerBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new ManagerBuildingsViewModel(_user));
         ShowCreateApartmentCommand = new RelayCommand(_ => CurrentViewModel = new CreateApartmentViewModel(_user));
         ShowManagerRegistrationCommand = new RelayCommand(_ => CurrentViewModel = new ManagerRegistrationViewModel());
+        ShowCreateBuildingCommand = new RelayCommand(_ => CurrentViewModel = new CreateBuildingViewModel());
     }
 
     public RelayCommand ShowAllBuildingsCommand { get; }
@@ -30,6 +31,7 @@ public class MainViewModel : NotifyPropertyChangedImplemented
     public RelayCommand ShowManagerBuildingsCommand { get; }
     public RelayCommand ShowCreateApartmentCommand { get; }
     public RelayCommand ShowManagerRegistrationCommand { get; }
+    public RelayCommand ShowCreateBuildingCommand { get; }
 
     public string Title => $"{_user.FirstName} {_user.LastName} - {_user.Role}";
     public bool IsResident => _user.Role == UserRole.Resident;
