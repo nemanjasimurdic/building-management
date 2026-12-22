@@ -10,16 +10,30 @@ public class BuildingService : IBuildingRepository
 {
     private readonly IBuildingRepository _repository;
     private readonly IApartmentRepository _apartmentRepository;
+    private readonly IUserRepository _userRepository;
 
     public BuildingService()
     {
         _repository = Injector.CreateInstance<IBuildingRepository>();
         _apartmentRepository = Injector.CreateInstance<IApartmentRepository>();
+        _userRepository = Injector.CreateInstance<IUserRepository>();
     }
 
     public List<Building> GetAll()
     {
         return _repository.GetAll();
+    }
+
+    public void Add(Building building)
+    {
+        _repository.Add(building);
+    }
+
+    public void Create(string code, string street, string houseNumber, string neighborhood, string city, string country, int floorCount, string managerJmbg)
+    {
+        EnsureCodeIsFree(code);
+        EnsureManagerExists(managerJmbg);
+        Add(new Building(code, new Address(street, houseNumber), neighborhood, new Location(city, country), floorCount, managerJmbg, BuildingStatus.Pending));
     }
 
     public void Update(Building building)
@@ -139,6 +153,23 @@ public class BuildingService : IBuildingRepository
     private Building? FindByCode(string buildingCode)
     {
         return GetAll().FirstOrDefault(building => building.Code == buildingCode);
+    }
+
+    private void EnsureCodeIsFree(string code)
+    {
+        if (FindByCode(code) != null)
+        {
+            throw new InvalidOperationException("Building code already exists.");
+        }
+    }
+
+    private void EnsureManagerExists(string managerJmbg)
+    {
+        User? manager = _userRepository.GetByJmbg(managerJmbg);
+        if (manager == null || manager.Role != UserRole.Manager)
+        {
+            throw new InvalidOperationException("Manager with this JMBG does not exist.");
+        }
     }
 
     private List<Building> SearchApproved(Func<Building, bool> condition)

@@ -22,6 +22,12 @@ public class BuildingRepository : IBuildingRepository
         return _buildings;
     }
 
+    public void Add(Building building)
+    {
+        _buildings.Add(building);
+        _serializer.ToCSV(FilePath, _buildings);
+    }
+
     public void Update(Building building)
     {
         int index = _buildings.FindIndex(stored => stored.Code == building.Code);
