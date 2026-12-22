@@ -41,8 +41,18 @@ public class UserService : IUserRepository
 
     public void RegisterResident(User user)
     {
+        Register(user, UserRole.Resident);
+    }
+
+    public void RegisterManager(User user)
+    {
+        Register(user, UserRole.Manager);
+    }
+
+    private void Register(User user, UserRole role)
+    {
         EnsureUserIsUnique(user);
-        user.Role = UserRole.Resident;
+        user.Role = role;
         Add(user);
     }
 
