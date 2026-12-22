@@ -72,6 +72,39 @@ public class UserDTO : NotifyPropertyChangedImplemented
         }
     }
 
+    public bool HasEmptyField()
+    {
+        return GetFieldValues().Any(string.IsNullOrWhiteSpace);
+    }
+
+    public bool HasForbiddenCharacter()
+    {
+        return GetFieldValues().Any(FieldValidator.HasForbiddenCharacter);
+    }
+
+    public bool HasInvalidJmbg()
+    {
+        return Jmbg.Length != 13 || !Jmbg.All(char.IsAsciiDigit);
+    }
+
+    public bool HasInvalidPhoneNumber()
+    {
+        return PhoneNumber.Length == 0 || !PhoneNumber.All(char.IsAsciiDigit);
+    }
+
+    private string[] GetFieldValues()
+    {
+        return
+        [
+            Jmbg,
+            Email,
+            Password,
+            FirstName,
+            LastName,
+            PhoneNumber
+        ];
+    }
+
     public User ToUser()
     {
         return new User

@@ -35,14 +35,24 @@ public class ResidentRegistrationViewModel : NotifyPropertyChangedImplemented
     {
         ErrorMessage = string.Empty;
         NewUser.Password = passwordBox.Password;
-        if (HasEmptyField())
+        if (NewUser.HasEmptyField())
         {
             ErrorMessage = "All fields are required.";
             return;
         }
-        if (HasForbiddenCharacter())
+        if (NewUser.HasForbiddenCharacter())
         {
             ErrorMessage = "Fields must not contain the '|' character.";
+            return;
+        }
+        if (NewUser.HasInvalidJmbg())
+        {
+            ErrorMessage = "JMBG must have exactly 13 digits.";
+            return;
+        }
+        if (NewUser.HasInvalidPhoneNumber())
+        {
+            ErrorMessage = "Phone number must contain only digits.";
             return;
         }
 
@@ -56,28 +66,5 @@ public class ResidentRegistrationViewModel : NotifyPropertyChangedImplemented
             return;
         }
         RegistrationSucceeded?.Invoke();
-    }
-
-    private bool HasEmptyField()
-    {
-        return GetFieldValues().Any(string.IsNullOrWhiteSpace);
-    }
-
-    private bool HasForbiddenCharacter()
-    {
-        return GetFieldValues().Any(FieldValidator.HasForbiddenCharacter);
-    }
-
-    private string[] GetFieldValues()
-    {
-        return
-        [
-            NewUser.Jmbg,
-            NewUser.Email,
-            NewUser.Password,
-            NewUser.FirstName,
-            NewUser.LastName,
-            NewUser.PhoneNumber
-        ];
     }
 }
