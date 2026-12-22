@@ -29,6 +29,9 @@
         <DataTemplate DataType="{x:Type viewModel:CreateApartmentViewModel}">
             <view:CreateApartmentView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:ManagerRegistrationViewModel}">
+            <view:ManagerRegistrationView />
+        </DataTemplate>
     </Window.Resources>
     <DockPanel>
         <Menu DockPanel.Dock="Top" FontSize="14" Padding="4">
@@ -47,7 +50,7 @@
             <MenuItem Header="Add Apartment" Command="{Binding ShowCreateApartmentCommand}"
                       Visibility="{Binding IsManager, Converter={StaticResource BooleanToVisibility}}" />
 
-            <MenuItem Header="Register Manager"
+            <MenuItem Header="Register Manager" Command="{Binding ShowManagerRegistrationCommand}"
                       Visibility="{Binding IsAdministrator, Converter={StaticResource BooleanToVisibility}}" />
             <MenuItem Header="Add Building"
                       Visibility="{Binding IsAdministrator, Converter={StaticResource BooleanToVisibility}}" />
