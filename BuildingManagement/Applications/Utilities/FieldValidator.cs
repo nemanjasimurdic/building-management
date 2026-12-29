@@ -8,4 +8,14 @@ public static class FieldValidator
     {
         return !string.IsNullOrEmpty(value) && value.Contains(ForbiddenCharacter);
     }
+
+    public static bool AnyEmpty(params string[] values)
+    {
+        return values.Any(string.IsNullOrWhiteSpace);
+    }
+
+    public static bool AnyHasForbiddenCharacter(params string[] values)
+    {
+        return values.Any(HasForbiddenCharacter);
+    }
 }

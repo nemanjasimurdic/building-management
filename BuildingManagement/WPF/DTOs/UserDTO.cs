@@ -74,12 +74,12 @@ public class UserDTO : NotifyPropertyChangedImplemented
 
     public bool HasEmptyField()
     {
-        return GetFieldValues().Any(string.IsNullOrWhiteSpace);
+        return FieldValidator.AnyEmpty(GetFieldValues());
     }
 
     public bool HasForbiddenCharacter()
     {
-        return GetFieldValues().Any(FieldValidator.HasForbiddenCharacter);
+        return FieldValidator.AnyHasForbiddenCharacter(GetFieldValues());
     }
 
     public bool HasInvalidJmbg()
