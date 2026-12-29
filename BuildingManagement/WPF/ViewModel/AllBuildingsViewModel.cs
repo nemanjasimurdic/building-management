@@ -12,7 +12,7 @@ public class AllBuildingsViewModel : NotifyPropertyChangedImplemented
 
     public AllBuildingsViewModel()
     {
-        _buildings = _buildingService.GetAllApprovedDTO(SortByFloorCount);
+        _buildings = LoadBuildings();
     }
 
     public List<BuildingDTO> Buildings
@@ -32,7 +32,14 @@ public class AllBuildingsViewModel : NotifyPropertyChangedImplemented
         {
             _sortByFloorCount = value;
             OnPropertyChanged(nameof(SortByFloorCount));
-            Buildings = _buildingService.GetAllApprovedDTO(SortByFloorCount);
+            Buildings = LoadBuildings();
         }
+    }
+
+    private List<BuildingDTO> LoadBuildings()
+    {
+        return _buildingService.GetAllApproved(SortByFloorCount)
+            .Select(building => new BuildingDTO(building))
+            .ToList();
     }
 }

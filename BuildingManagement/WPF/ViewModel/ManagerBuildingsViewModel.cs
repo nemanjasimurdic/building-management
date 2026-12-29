@@ -116,6 +116,8 @@ public class ManagerBuildingsViewModel : NotifyPropertyChangedImplemented
 
     private List<ManagerBuildingDTO> LoadBuildings()
     {
-        return _buildingService.GetByManagerJmbgDTO(_managerJmbg);
+        return _buildingService.GetByManagerJmbg(_managerJmbg)
+            .Select(building => new ManagerBuildingDTO(building))
+            .ToList();
     }
 }

@@ -2,7 +2,6 @@ using BuildingManagement.Applications.Utilities;
 using BuildingManagement.Domain.Models;
 using BuildingManagement.Domain.Models.Enums;
 using BuildingManagement.Domain.RepositoryInterfaces;
-using BuildingManagement.WPF.DTOs;
 
 namespace BuildingManagement.Applications.UseCases;
 
@@ -65,11 +64,6 @@ public class BuildingService : IBuildingRepository
         return approvedBuildings.ToList();
     }
 
-    public List<BuildingDTO> GetAllApprovedDTO(bool sortByFloorCount)
-    {
-        return ToDTOs(GetAllApproved(sortByFloorCount));
-    }
-
     public List<Building> GetApprovedByManagerJmbg(string managerJmbg)
     {
         return SearchApproved(building => building.ManagerJmbg == managerJmbg);
@@ -83,19 +77,9 @@ public class BuildingService : IBuildingRepository
             .ToList();
     }
 
-    public List<ManagerBuildingDTO> GetByManagerJmbgDTO(string managerJmbg)
-    {
-        return ToManagerDTOs(GetByManagerJmbg(managerJmbg));
-    }
-
     public List<Building> SearchByAddress(string query)
     {
         return SearchApproved(building => building.MatchesAddress(query));
-    }
-
-    public List<BuildingDTO> SearchByAddressDTO(string query)
-    {
-        return ToDTOs(SearchByAddress(query));
     }
 
     public List<Building> SearchByNeighborhood(string query)
@@ -103,19 +87,9 @@ public class BuildingService : IBuildingRepository
         return SearchApproved(building => building.MatchesNeighborhood(query));
     }
 
-    public List<BuildingDTO> SearchByNeighborhoodDTO(string query)
-    {
-        return ToDTOs(SearchByNeighborhood(query));
-    }
-
     public List<Building> SearchByFloorCount(int floorCount)
     {
         return SearchApproved(building => building.HasFloorCount(floorCount));
-    }
-
-    public List<BuildingDTO> SearchByFloorCountDTO(int floorCount)
-    {
-        return ToDTOs(SearchByFloorCount(floorCount));
     }
 
     public List<Building> SearchByRoomCount(int roomCount)
@@ -123,29 +97,14 @@ public class BuildingService : IBuildingRepository
         return SearchApprovedByApartment(apartment => apartment.HasRoomCount(roomCount));
     }
 
-    public List<BuildingDTO> SearchByRoomCountDTO(int roomCount)
-    {
-        return ToDTOs(SearchByRoomCount(roomCount));
-    }
-
     public List<Building> SearchByMaxResidentCount(int maxResidentCount)
     {
         return SearchApprovedByApartment(apartment => apartment.HasMaxResidentCount(maxResidentCount));
     }
 
-    public List<BuildingDTO> SearchByMaxResidentCountDTO(int maxResidentCount)
-    {
-        return ToDTOs(SearchByMaxResidentCount(maxResidentCount));
-    }
-
     public List<Building> SearchByRoomAndResidentCount(int roomCount, int maxResidentCount, LogicalOperator op)
     {
         return SearchApprovedByApartment(apartment => apartment.MatchesRoomAndResidentCount(roomCount, maxResidentCount, op));
-    }
-
-    public List<BuildingDTO> SearchByRoomAndResidentCountDTO(int roomCount, int maxResidentCount, LogicalOperator op)
-    {
-        return ToDTOs(SearchByRoomAndResidentCount(roomCount, maxResidentCount, op));
     }
 
     private Building? FindByCode(string buildingCode)
@@ -188,15 +147,5 @@ public class BuildingService : IBuildingRepository
             .Select(apartment => apartment.BuildingCode)
             .ToHashSet();
         return SearchApproved(building => buildingCodes.Contains(building.Code));
-    }
-
-    private static List<BuildingDTO> ToDTOs(List<Building> buildings)
-    {
-        return buildings.Select(building => new BuildingDTO(building)).ToList();
-    }
-
-    private static List<ManagerBuildingDTO> ToManagerDTOs(List<Building> buildings)
-    {
-        return buildings.Select(building => new ManagerBuildingDTO(building)).ToList();
     }
 }

@@ -72,11 +72,6 @@ public class AccessRequestService : IAccessRequestRepository
             .ToList();
     }
 
-    public List<ResidentAccessRequestDTO> GetByResidentJmbgDTO(string residentJmbg, RequestStatus? status)
-    {
-        return ToDTOs(GetByResidentJmbg(residentJmbg, status));
-    }
-
     public List<AccessRequest> GetByManagerJmbg(string managerJmbg, RequestStatus? status)
     {
         HashSet<string> buildingCodes = GetApprovedBuildingCodes(managerJmbg);
@@ -170,10 +165,5 @@ public class AccessRequestService : IAccessRequestRepository
         User resident = _userRepository.GetByJmbg(request.ResidentJmbg)
             ?? throw new InvalidOperationException("Resident does not exist.");
         return new ManagerAccessRequestDTO(request, resident);
-    }
-
-    private static List<ResidentAccessRequestDTO> ToDTOs(List<AccessRequest> requests)
-    {
-        return requests.Select(request => new ResidentAccessRequestDTO(request)).ToList();
     }
 }

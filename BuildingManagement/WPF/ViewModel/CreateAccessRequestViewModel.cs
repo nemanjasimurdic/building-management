@@ -20,7 +20,9 @@ public class CreateAccessRequestViewModel : NotifyPropertyChangedImplemented
     public CreateAccessRequestViewModel(User user)
     {
         _residentJmbg = user.Jmbg;
-        _buildings = _buildingService.GetAllApprovedDTO(false);
+        _buildings = _buildingService.GetAllApproved(false)
+            .Select(building => new BuildingDTO(building))
+            .ToList();
         ConfirmCommand = new RelayCommand(_ => Confirm());
         CancelCommand = new RelayCommand(_ => Cancel());
     }
