@@ -108,6 +108,8 @@ public class ResidentAccessRequestsViewModel : NotifyPropertyChangedImplemented
 
     private List<ResidentAccessRequestDTO> LoadRequests()
     {
-        return _accessRequestService.GetByResidentJmbgDTO(_residentJmbg, SelectedStatusFilter.ToRequestStatus());
+        return _accessRequestService.GetByResidentJmbg(_residentJmbg, SelectedStatusFilter.ToRequestStatus())
+            .Select(request => new ResidentAccessRequestDTO(request))
+            .ToList();
     }
 }

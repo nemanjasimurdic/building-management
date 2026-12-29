@@ -1,5 +1,6 @@
 using BuildingManagement.Applications.UseCases;
 using BuildingManagement.Applications.Utilities;
+using BuildingManagement.Domain.Models;
 using BuildingManagement.Domain.Models.Enums;
 using BuildingManagement.WPF.DTOs;
 
@@ -155,19 +156,19 @@ public class SearchBuildingsViewModel : NotifyPropertyChangedImplemented
 
     private void SearchByAddress()
     {
-        ShowResults(_buildingService.SearchByAddressDTO(SearchValue));
+        ShowResults(_buildingService.SearchByAddress(SearchValue));
     }
 
     private void SearchByNeighborhood()
     {
-        ShowResults(_buildingService.SearchByNeighborhoodDTO(SearchValue));
+        ShowResults(_buildingService.SearchByNeighborhood(SearchValue));
     }
 
     private void SearchByFloorCount()
     {
         if (TryParseCount(SearchValue, "Floor count", out int floorCount))
         {
-            ShowResults(_buildingService.SearchByFloorCountDTO(floorCount));
+            ShowResults(_buildingService.SearchByFloorCount(floorCount));
         }
     }
 
@@ -191,7 +192,7 @@ public class SearchBuildingsViewModel : NotifyPropertyChangedImplemented
     {
         if (TryParseRoomCount(out int roomCount))
         {
-            ShowResults(_buildingService.SearchByRoomCountDTO(roomCount));
+            ShowResults(_buildingService.SearchByRoomCount(roomCount));
         }
     }
 
@@ -199,7 +200,7 @@ public class SearchBuildingsViewModel : NotifyPropertyChangedImplemented
     {
         if (TryParseResidentCount(out int residentCount))
         {
-            ShowResults(_buildingService.SearchByMaxResidentCountDTO(residentCount));
+            ShowResults(_buildingService.SearchByMaxResidentCount(residentCount));
         }
     }
 
@@ -207,7 +208,7 @@ public class SearchBuildingsViewModel : NotifyPropertyChangedImplemented
     {
         if (TryParseRoomCount(out int roomCount) && TryParseResidentCount(out int residentCount))
         {
-            ShowResults(_buildingService.SearchByRoomAndResidentCountDTO(roomCount, residentCount, SelectedOperator));
+            ShowResults(_buildingService.SearchByRoomAndResidentCount(roomCount, residentCount, SelectedOperator));
         }
     }
 
@@ -231,9 +232,9 @@ public class SearchBuildingsViewModel : NotifyPropertyChangedImplemented
         return isWholeNumber;
     }
 
-    private void ShowResults(List<BuildingDTO> buildings)
+    private void ShowResults(List<Building> buildings)
     {
-        Buildings = buildings;
+        Buildings = buildings.Select(building => new BuildingDTO(building)).ToList();
         Message = buildings.Count == 0 ? "No buildings found." : string.Empty;
     }
 
