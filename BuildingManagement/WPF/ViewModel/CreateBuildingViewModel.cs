@@ -128,12 +128,12 @@ public class CreateBuildingViewModel : NotifyPropertyChangedImplemented
     {
         ClearMessages();
         string[] values = GetFieldValues();
-        if (values.Any(string.IsNullOrWhiteSpace))
+        if (FieldValidator.AnyEmpty(values))
         {
             ErrorMessage = "All fields are required.";
             return;
         }
-        if (values.Any(FieldValidator.HasForbiddenCharacter))
+        if (FieldValidator.AnyHasForbiddenCharacter(values))
         {
             ErrorMessage = "Fields must not contain the '|' character.";
             return;

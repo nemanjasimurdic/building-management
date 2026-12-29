@@ -45,24 +45,10 @@ public class ManagerRegistrationViewModel : NotifyPropertyChangedImplemented
         ErrorMessage = string.Empty;
         SuccessMessage = string.Empty;
         NewUser.Password = passwordBox.Password;
-        if (NewUser.HasEmptyField())
+        string? inputError = NewUser.GetInputError();
+        if (inputError != null)
         {
-            ErrorMessage = "All fields are required.";
-            return;
-        }
-        if (NewUser.HasForbiddenCharacter())
-        {
-            ErrorMessage = "Fields must not contain the '|' character.";
-            return;
-        }
-        if (NewUser.HasInvalidJmbg())
-        {
-            ErrorMessage = "JMBG must have exactly 13 digits.";
-            return;
-        }
-        if (NewUser.HasInvalidPhoneNumber())
-        {
-            ErrorMessage = "Phone number must contain only digits.";
+            ErrorMessage = inputError;
             return;
         }
 

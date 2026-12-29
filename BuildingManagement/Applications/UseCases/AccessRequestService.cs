@@ -43,8 +43,7 @@ public class AccessRequestService : IAccessRequestRepository
 
     public void Withdraw(Guid id)
     {
-        AccessRequest request = FindById(id)
-            ?? throw new InvalidOperationException("Access request does not exist.");
+        AccessRequest request = GetById(id);
         if (!request.IsPending())
         {
             throw new InvalidOperationException("Only a pending request can be withdrawn.");
@@ -54,16 +53,14 @@ public class AccessRequestService : IAccessRequestRepository
 
     public void Approve(Guid id)
     {
-        AccessRequest request = FindById(id)
-            ?? throw new InvalidOperationException("Access request does not exist.");
+        AccessRequest request = GetById(id);
         request.Approve();
         Update(request);
     }
 
     public void Reject(Guid id, string rejectionReason)
     {
-        AccessRequest request = FindById(id)
-            ?? throw new InvalidOperationException("Access request does not exist.");
+        AccessRequest request = GetById(id);
         request.Reject(rejectionReason);
         Update(request);
     }
@@ -142,9 +139,10 @@ public class AccessRequestService : IAccessRequestRepository
         return GetAll().Where(request => request.BuildingCode == buildingCode && request.ApartmentNumber == apartmentNumber);
     }
 
-    private AccessRequest? FindById(Guid id)
+    private AccessRequest GetById(Guid id)
     {
-        return GetAll().FirstOrDefault(request => request.Id == id);
+        return GetAll().FirstOrDefault(request => request.Id == id)
+            ?? throw new InvalidOperationException("Access request does not exist.");
     }
 
     private static bool MatchesStatus(AccessRequest request, RequestStatus? status)

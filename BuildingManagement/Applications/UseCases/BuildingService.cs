@@ -43,16 +43,14 @@ public class BuildingService : IBuildingRepository
 
     public void Approve(string buildingCode)
     {
-        Building building = FindByCode(buildingCode)
-            ?? throw new InvalidOperationException("Building does not exist.");
+        Building building = GetByCode(buildingCode);
         building.Approve();
         Update(building);
     }
 
     public void Reject(string buildingCode)
     {
-        Building building = FindByCode(buildingCode)
-            ?? throw new InvalidOperationException("Building does not exist.");
+        Building building = GetByCode(buildingCode);
         building.Reject();
         Update(building);
     }
@@ -81,7 +79,7 @@ public class BuildingService : IBuildingRepository
     {
         return GetAll()
             .Where(building => building.ManagerJmbg == managerJmbg)
-            .Where(building => building.Status == BuildingStatus.Pending || building.Status == BuildingStatus.Approved)
+            .Where(building => building.IsPending() || building.IsApproved())
             .ToList();
     }
 
@@ -153,6 +151,12 @@ public class BuildingService : IBuildingRepository
     private Building? FindByCode(string buildingCode)
     {
         return GetAll().FirstOrDefault(building => building.Code == buildingCode);
+    }
+
+    private Building GetByCode(string buildingCode)
+    {
+        return FindByCode(buildingCode)
+            ?? throw new InvalidOperationException("Building does not exist.");
     }
 
     private void EnsureCodeIsFree(string code)

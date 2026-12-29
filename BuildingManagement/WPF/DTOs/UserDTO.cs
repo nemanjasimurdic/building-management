@@ -72,22 +72,43 @@ public class UserDTO : NotifyPropertyChangedImplemented
         }
     }
 
-    public bool HasEmptyField()
+    public string? GetInputError()
     {
-        return GetFieldValues().Any(string.IsNullOrWhiteSpace);
+        if (HasEmptyField())
+        {
+            return "All fields are required.";
+        }
+        if (HasForbiddenCharacter())
+        {
+            return "Fields must not contain the '|' character.";
+        }
+        if (HasInvalidJmbg())
+        {
+            return "JMBG must have exactly 13 digits.";
+        }
+        if (HasInvalidPhoneNumber())
+        {
+            return "Phone number must contain only digits.";
+        }
+        return null;
     }
 
-    public bool HasForbiddenCharacter()
+    private bool HasEmptyField()
     {
-        return GetFieldValues().Any(FieldValidator.HasForbiddenCharacter);
+        return FieldValidator.AnyEmpty(GetFieldValues());
     }
 
-    public bool HasInvalidJmbg()
+    private bool HasForbiddenCharacter()
+    {
+        return FieldValidator.AnyHasForbiddenCharacter(GetFieldValues());
+    }
+
+    private bool HasInvalidJmbg()
     {
         return Jmbg.Length != 13 || !Jmbg.All(char.IsAsciiDigit);
     }
 
-    public bool HasInvalidPhoneNumber()
+    private bool HasInvalidPhoneNumber()
     {
         return PhoneNumber.Length == 0 || !PhoneNumber.All(char.IsAsciiDigit);
     }

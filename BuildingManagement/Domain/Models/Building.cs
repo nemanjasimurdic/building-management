@@ -33,6 +33,11 @@ public class Building : ISerializable
         Status = status;
     }
 
+    public bool IsPending()
+    {
+        return Status == BuildingStatus.Pending;
+    }
+
     public bool IsApproved()
     {
         return Status == BuildingStatus.Approved;
@@ -40,7 +45,7 @@ public class Building : ISerializable
 
     public void Approve()
     {
-        if (Status != BuildingStatus.Pending)
+        if (!IsPending())
         {
             throw new InvalidOperationException("Only a pending building can be approved.");
         }
@@ -49,7 +54,7 @@ public class Building : ISerializable
 
     public void Reject()
     {
-        if (Status != BuildingStatus.Pending)
+        if (!IsPending())
         {
             throw new InvalidOperationException("Only a pending building can be rejected.");
         }
@@ -75,14 +80,14 @@ public class Building : ISerializable
     {
         return
         [
-            Code ?? string.Empty,
-            Address.Street ?? string.Empty,
-            Address.HouseNumber ?? string.Empty,
-            Neighborhood ?? string.Empty,
-            Location.City ?? string.Empty,
-            Location.Country ?? string.Empty,
+            Code,
+            Address.Street,
+            Address.HouseNumber,
+            Neighborhood,
+            Location.City,
+            Location.Country,
             FloorCount.ToString(),
-            ManagerJmbg ?? string.Empty,
+            ManagerJmbg,
             Status.ToString()
         ];
     }

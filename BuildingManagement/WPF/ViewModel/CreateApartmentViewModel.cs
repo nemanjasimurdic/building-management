@@ -115,7 +115,7 @@ public class CreateApartmentViewModel : NotifyPropertyChangedImplemented
             ErrorMessage = "Select a building.";
             return;
         }
-        if (HasEmptyField())
+        if (FieldValidator.AnyEmpty(Number, Description, RoomCount, MaxResidentCount))
         {
             ErrorMessage = "All fields are required.";
             return;
@@ -148,14 +148,6 @@ public class CreateApartmentViewModel : NotifyPropertyChangedImplemented
         }
         ClearFields();
         SuccessMessage = "Apartment added.";
-    }
-
-    private bool HasEmptyField()
-    {
-        return string.IsNullOrWhiteSpace(Number)
-            || string.IsNullOrWhiteSpace(Description)
-            || string.IsNullOrWhiteSpace(RoomCount)
-            || string.IsNullOrWhiteSpace(MaxResidentCount);
     }
 
     private static bool TryParsePositive(string value, out int result)

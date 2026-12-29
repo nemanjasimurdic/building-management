@@ -70,12 +70,12 @@ public class AccessRequest : ISerializable
         return
         [
             Id.ToString(),
-            ResidentJmbg ?? string.Empty,
-            BuildingCode ?? string.Empty,
+            ResidentJmbg,
+            BuildingCode,
             ApartmentNumber.ToString(),
             CreatedAt.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
             Status.ToString(),
-            RejectionReason ?? string.Empty
+            RejectionReason
         ];
     }
 
