@@ -79,7 +79,7 @@ public class BuildingService : IBuildingRepository
     {
         return GetAll()
             .Where(building => building.ManagerJmbg == managerJmbg)
-            .Where(building => building.Status == BuildingStatus.Pending || building.Status == BuildingStatus.Approved)
+            .Where(building => building.IsPending() || building.IsApproved())
             .ToList();
     }
 
