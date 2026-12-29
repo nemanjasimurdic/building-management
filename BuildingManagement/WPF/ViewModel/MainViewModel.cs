@@ -13,7 +13,7 @@ public class MainViewModel : NotifyPropertyChangedImplemented
     {
         _user = user;
         ShowAllBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new AllBuildingsViewModel());
-        SearchBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new SearchBuildingsViewModel());
+        ShowSearchBuildingsCommand = new RelayCommand(_ => CurrentViewModel = new SearchBuildingsViewModel());
         ShowCreateAccessRequestCommand = new RelayCommand(_ => CurrentViewModel = new CreateAccessRequestViewModel(_user));
         ShowResidentAccessRequestsCommand = new RelayCommand(_ => CurrentViewModel = new ResidentAccessRequestsViewModel(_user));
         ShowManagerAccessRequestsCommand = new RelayCommand(_ => CurrentViewModel = new ManagerAccessRequestsViewModel(_user));
@@ -24,7 +24,7 @@ public class MainViewModel : NotifyPropertyChangedImplemented
     }
 
     public RelayCommand ShowAllBuildingsCommand { get; }
-    public RelayCommand SearchBuildingsCommand { get; }
+    public RelayCommand ShowSearchBuildingsCommand { get; }
     public RelayCommand ShowCreateAccessRequestCommand { get; }
     public RelayCommand ShowResidentAccessRequestsCommand { get; }
     public RelayCommand ShowManagerAccessRequestsCommand { get; }
