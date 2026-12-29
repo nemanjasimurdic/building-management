@@ -43,12 +43,12 @@ public class User : ISerializable
     {
         return
         [
-            Jmbg ?? string.Empty,
-            Email ?? string.Empty,
-            Password ?? string.Empty,
-            FirstName ?? string.Empty,
-            LastName ?? string.Empty,
-            PhoneNumber ?? string.Empty,
+            Jmbg,
+            Email,
+            Password,
+            FirstName,
+            LastName,
+            PhoneNumber,
             Role.ToString()
         ];
     }

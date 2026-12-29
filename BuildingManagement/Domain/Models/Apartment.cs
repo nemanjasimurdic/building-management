@@ -48,10 +48,10 @@ public class Apartment : ISerializable
         return
         [
             Number.ToString(),
-            Description ?? string.Empty,
+            Description,
             RoomCount.ToString(),
             MaxResidentCount.ToString(),
-            BuildingCode ?? string.Empty
+            BuildingCode
         ];
     }
 
