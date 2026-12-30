@@ -1,0 +1,63 @@
+﻿<Window x:Class="BuildingManagement.WPF.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:view="clr-namespace:BuildingManagement.WPF.View"
+        xmlns:viewModel="clr-namespace:BuildingManagement.WPF.ViewModel"
+        Title="{Binding Title}" Height="600" Width="900"
+        FontSize="14"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility" />
+        <DataTemplate DataType="{x:Type viewModel:AllBuildingsViewModel}">
+            <view:AllBuildingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:SearchBuildingsViewModel}">
+            <view:SearchBuildingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:CreateAccessRequestViewModel}">
+            <view:CreateAccessRequestView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:ResidentAccessRequestsViewModel}">
+            <view:ResidentAccessRequestsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:ManagerAccessRequestsViewModel}">
+            <view:ManagerAccessRequestsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:ManagerBuildingsViewModel}">
+            <view:ManagerBuildingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:CreateApartmentViewModel}">
+            <view:CreateApartmentView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:ManagerRegistrationViewModel}">
+            <view:ManagerRegistrationView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type viewModel:CreateBuildingViewModel}">
+            <view:CreateBuildingView />
+        </DataTemplate>
+    </Window.Resources>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" FontSize="14" Padding="4">
+            <MenuItem Header="All Buildings" Command="{Binding ShowAllBuildingsCommand}" />
+            <MenuItem Header="Search Buildings" Command="{Binding ShowSearchBuildingsCommand}" />
+
+            <MenuItem Header="Request Access" Command="{Binding ShowCreateAccessRequestCommand}"
+                      Visibility="{Binding IsResident, Converter={StaticResource BooleanToVisibility}}" />
+            <MenuItem Header="My Requests" Command="{Binding ShowResidentAccessRequestsCommand}"
+                      Visibility="{Binding IsResident, Converter={StaticResource BooleanToVisibility}}" />
+
+            <MenuItem Header="Access Requests" Command="{Binding ShowManagerAccessRequestsCommand}"
+                      Visibility="{Binding IsManager, Converter={StaticResource BooleanToVisibility}}" />
+            <MenuItem Header="My Buildings" Command="{Binding ShowManagerBuildingsCommand}"
+                      Visibility="{Binding IsManager, Converter={StaticResource BooleanToVisibility}}" />
+            <MenuItem Header="Add Apartment" Command="{Binding ShowCreateApartmentCommand}"
+                      Visibility="{Binding IsManager, Converter={StaticResource BooleanToVisibility}}" />
+
+            <MenuItem Header="Register Manager" Command="{Binding ShowManagerRegistrationCommand}"
+                      Visibility="{Binding IsAdministrator, Converter={StaticResource BooleanToVisibility}}" />
+            <MenuItem Header="Add Building" Command="{Binding ShowCreateBuildingCommand}"
+                      Visibility="{Binding IsAdministrator, Converter={StaticResource BooleanToVisibility}}" />
+        </Menu>
+        <ContentControl Content="{Binding CurrentViewModel}" />
+    </DockPanel>
+</Window>

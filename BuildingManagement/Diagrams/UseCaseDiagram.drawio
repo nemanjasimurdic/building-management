@@ -1,0 +1,748 @@
+<mxfile host="app.diagrams.net" pages="19">
+  <diagram name="UseCase" id="uc-main">
+    <mxGraphModel dx="3017" dy="1609" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;" value="Upravljanje zgradama" vertex="1">
+          <mxGeometry height="1620" width="700" x="330" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="a-kor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Korisnik" vertex="1">
+          <mxGeometry height="60" width="30" x="100" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="a-adm" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Administrator" vertex="1">
+          <mxGeometry height="60" width="30" x="100" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="a-upr" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Upravnik" vertex="1">
+          <mxGeometry height="60" width="30" x="100" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="a-sta" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Stanar" vertex="1">
+          <mxGeometry height="60" width="30" x="100" y="1380" as="geometry" />
+        </mxCell>
+        <UserObject label="Prijava na sistem" link="data:page/id,uc-prijava" id="c-prijava">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="50" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Prikaz svih zgrada" link="data:page/id,uc-sve_zgrade" id="c-sve_zgrade">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="140" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Pretraga zgrada" link="data:page/id,uc-pretraga" id="c-pretraga">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="230" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Registracija upravnika" link="data:page/id,uc-reg_upravnika" id="c-reg_upravnika">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="350" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Unos zgrade" link="data:page/id,uc-unos_zgrade" id="c-unos_zgrade">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="440" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Prikaz zahteva" link="data:page/id,uc-prikaz_zahteva" id="c-prikaz_zahteva">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="640" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Filtriranje zahteva" link="data:page/id,uc-filtriranje_zahteva" id="c-filtriranje_zahteva">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="760" y="550" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Potvrda zahteva" link="data:page/id,uc-potvrda_zahteva" id="c-potvrda_zahteva">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="760" y="640" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Odbijanje zahteva" link="data:page/id,uc-odbijanje_zahteva" id="c-odbijanje_zahteva">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="760" y="730" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Prikaz svojih zgrada" link="data:page/id,uc-prikaz_zgrada" id="c-prikaz_zgrada">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="910" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Potvrda zgrade" link="data:page/id,uc-potvrda_zgrade" id="c-potvrda_zgrade">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="760" y="880" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Odbijanje zgrade" link="data:page/id,uc-odbijanje_zgrade" id="c-odbijanje_zgrade">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="760" y="970" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Unos stana" link="data:page/id,uc-unos_stana" id="c-unos_stana">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="1090" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Registracija stanara" link="data:page/id,uc-reg_stanara" id="c-reg_stanara">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="1230" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Podnošenje zahteva za pristup zgradi/stanu" link="data:page/id,uc-podnosenje" id="c-podnosenje">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="85" width="230" x="400" y="1320" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Prikaz svih zahteva" link="data:page/id,uc-prikaz_svih_zahteva" id="c-prikaz_svih_zahteva">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="400" y="1450" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Filtriranje svih zahteva" link="data:page/id,uc-filtriranje_svih" id="c-filtriranje_svih">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="760" y="1410" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Povlačenje zahteva" link="data:page/id,uc-povlacenje" id="c-povlacenje">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1">
+            <mxGeometry height="70" width="190" x="760" y="1500" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="as-1" edge="1" parent="1" source="a-kor" style="endArrow=none;html=1;rounded=0;" target="c-prijava" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-2" edge="1" parent="1" source="a-kor" style="endArrow=none;html=1;rounded=0;" target="c-sve_zgrade" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-3" edge="1" parent="1" source="a-kor" style="endArrow=none;html=1;rounded=0;" target="c-pretraga" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-4" edge="1" parent="1" source="a-adm" style="endArrow=none;html=1;rounded=0;" target="c-reg_upravnika" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-5" edge="1" parent="1" source="a-adm" style="endArrow=none;html=1;rounded=0;" target="c-unos_zgrade" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-6" edge="1" parent="1" source="a-upr" style="endArrow=none;html=1;rounded=0;" target="c-prikaz_zahteva" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-7" edge="1" parent="1" source="a-upr" style="endArrow=none;html=1;rounded=0;" target="c-prikaz_zgrada" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-8" edge="1" parent="1" source="a-upr" style="endArrow=none;html=1;rounded=0;" target="c-unos_stana" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-9" edge="1" parent="1" source="a-sta" style="endArrow=none;html=1;rounded=0;" target="c-reg_stanara" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-10" edge="1" parent="1" source="a-sta" style="endArrow=none;html=1;rounded=0;" target="c-podnosenje" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="as-11" edge="1" parent="1" source="a-sta" style="endArrow=none;html=1;rounded=0;" target="c-prikaz_svih_zahteva" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-12" edge="1" parent="1" source="c-filtriranje_zahteva" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;labelBackgroundColor=default;" target="c-prikaz_zahteva" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-13" edge="1" parent="1" source="c-potvrda_zahteva" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;labelBackgroundColor=default;" target="c-prikaz_zahteva" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-14" edge="1" parent="1" source="c-odbijanje_zahteva" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;labelBackgroundColor=default;" target="c-prikaz_zahteva" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-15" edge="1" parent="1" source="c-potvrda_zgrade" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;labelBackgroundColor=default;" target="c-prikaz_zgrada" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-16" edge="1" parent="1" source="c-odbijanje_zgrade" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;labelBackgroundColor=default;" target="c-prikaz_zgrada" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-17" edge="1" parent="1" source="c-filtriranje_svih" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;labelBackgroundColor=default;" target="c-prikaz_svih_zahteva" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ex-18" edge="1" parent="1" source="c-povlacenje" style="endArrow=open;html=1;rounded=0;dashed=1;endFill=0;labelBackgroundColor=default;" target="c-prikaz_svih_zahteva" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-19" edge="1" parent="1" source="a-adm" style="endArrow=block;endFill=0;html=1;rounded=0;" target="a-kor" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="410" />
+              <mxPoint x="50" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen-20" edge="1" parent="1" source="a-upr" style="endArrow=block;endFill=0;html=1;rounded=0;" target="a-kor" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="830" />
+              <mxPoint x="50" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen-21" edge="1" parent="1" source="a-sta" style="endArrow=block;endFill=0;html=1;rounded=0;" target="a-kor" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="1410" />
+              <mxPoint x="50" y="150" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Prijava na sistem" id="uc-prijava">
+    <mxGraphModel dx="1089" dy="580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" value="Prijava na sistem" vertex="1">
+          <mxGeometry height="90" width="190" x="50" y="30" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1">
+            <mxGeometry height="30" width="200" x="270" y="60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik ima nalog u sistemu." vertex="1">
+          <mxGeometry height="32" width="780" x="30" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="post" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Posledica: &lt;/b&gt;Korisnik je prijavljen i vidi meni sa funkcionalnostima koje odgovaraju njegovoj ulozi." vertex="1">
+          <mxGeometry height="52" width="780" x="30" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="main" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Korisnik unosi email&lt;br&gt;2. Korisnik unosi lozinku&lt;br&gt;3. Korisnik potvrđuje prijavu&lt;br&gt;4. Sistem proverava email i lozinku&lt;br&gt;5. Sistem otvara glavni prozor sa menijem u skladu sa ulogom korisnika" vertex="1">
+          <mxGeometry height="132" width="780" x="30" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Alternativni tok A: Pogrešan email ili lozinka&lt;/b&gt;&lt;br&gt;1. Korisnik unosi email i lozinku i potvrđuje prijavu&lt;br&gt;2. Sistem utvrđuje da su podaci neispravni&lt;br&gt;3. Sistem prikazuje poruku o neispravnom emailu ili lozinki&lt;br&gt;4. Korisnik ponovo unosi email i lozinku" vertex="1">
+          <mxGeometry height="112" width="780" x="30" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Alternativni tok B: Korisnik nema nalog&lt;/b&gt;&lt;br&gt;1. Korisnik bira opciju registracije&lt;br&gt;2. Sistem otvara prozor za registraciju (Registracija stanara)" vertex="1">
+          <mxGeometry height="72" width="780" x="30" y="508" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Prikaz svih zgrada" id="uc-sve_zgrade">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Prikaz svih zgrada" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Prikazana je tabela svih odobrenih zgrada sa njihovim podacima, bez JMBG-a upravnika." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Korisnik bira opciju prikaza svih zgrada&lt;br&gt;2. Sistem prikazuje tabelu odobrenih zgrada (šifra, ulica, broj, naselje, grad, država, broj spratova)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="244" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Sortiranje po broju spratova&lt;/b&gt;&lt;br&gt;1. Korisnik bira opciju prikaza svih zgrada&lt;br&gt;2. Korisnik bira sortiranje po broju spratova&lt;br&gt;3. Sistem prikazuje zgrade sortirane po broju spratova" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="346" width="780" height="92" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Pretraga zgrada" id="uc-pretraga">
+    <mxGraphModel dx="1304" dy="695" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" value="Pretraga zgrada" vertex="1">
+          <mxGeometry height="90" width="190" x="50" y="30" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1">
+            <mxGeometry height="30" width="200" x="270" y="60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem." vertex="1">
+          <mxGeometry height="32" width="780" x="30" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="post" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Posledica: &lt;/b&gt;Prikazana je lista odobrenih zgrada koje odgovaraju zadatom filteru." vertex="1">
+          <mxGeometry height="32" width="780" x="30" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="main" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;&lt;div&gt;1. Korisnik bira opciju pretrage zgrada&lt;/div&gt;&lt;div&gt;2. Korisnik bira parametar pretrage (adresa, naselje ili broj spratova)&lt;/div&gt;3. Korisnik unosi vrednost pretrage&lt;br&gt;4. Korisnik pokreće pretragu&lt;br&gt;5. Sistem pretražuje odobrene zgrade (nepotpun unos i mala/velika slova ne utiču na rezultat)&lt;br&gt;6. Sistem prikazuje listu zgrada koje odgovaraju zadatom filteru" vertex="1">
+          <mxGeometry height="132" width="780" x="30" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Alternativni tok A: Pretraga po stanovima&lt;/b&gt;&lt;br&gt;1. Korisnik bira pretragu po stanovima&lt;br&gt;2. Korisnik bira način pretrage: broj soba, broj stanara ili broj soba i broj stanara&lt;br&gt;3. Korisnik unosi tražene vrednosti&lt;br&gt;4. Ako su izabrana oba broja, korisnik bira logički operator (I ili ILI)&lt;br&gt;5. Korisnik pokreće pretragu&lt;br&gt;6. Sistem prikazuje zgrade koje imaju stanove koji odgovaraju zadatim kriterijumima" vertex="1">
+          <mxGeometry height="152" width="780" x="30" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Alternativni tok B: Prazan ili neispravan unos&lt;/b&gt;&lt;br&gt;1. Korisnik pokreće pretragu bez vrednosti ili sa brojem koji nije ceo broj&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Korisnik ispravlja unos" vertex="1">
+          <mxGeometry height="92" width="780" x="30" y="528" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Alternativni tok C: Nijedna zgrada ne odgovara&lt;/b&gt;&lt;br&gt;1. Sistem ne pronalazi nijednu zgradu koja odgovara filteru&lt;br&gt;2. Sistem prikazuje poruku da zgrade nisu pronađene" vertex="1">
+          <mxGeometry height="72" width="780" x="30" y="630" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Registracija upravnika" id="uc-reg_upravnika">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Registracija upravnika" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem i ima ulogu administratora." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Novi upravnik je upisan u sistem i može da se prijavi." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Administrator bira opciju registracije upravnika&lt;br&gt;2. Administrator unosi JMBG, email, lozinku, ime, prezime i broj telefona&lt;br&gt;3. Administrator potvrđuje registraciju&lt;br&gt;4. Sistem proverava unos i da JMBG i email nisu već zauzeti&lt;br&gt;5. Sistem kreira korisnika sa ulogom upravnika&lt;br&gt;6. Sistem prikazuje poruku o uspešnoj registraciji" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Neispravan unos&lt;/b&gt;&lt;br&gt;1. Neko polje nije popunjeno, JMBG nema tačno 13 cifara, telefon sadrži znak koji nije cifra ili polje sadrži znak |&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Administrator ispravlja unos" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="386" width="780" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" value="&lt;b&gt;Alternativni tok B: JMBG ili email već postoji&lt;/b&gt;&lt;br&gt;1. Sistem utvrđuje da korisnik sa unetim JMBG-om ili emailom već postoji&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Administrator unosi druge podatke" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="508" width="780" height="92" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Unos zgrade" id="uc-unos_zgrade">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Unos zgrade" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem i ima ulogu administratora." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Zgrada je upisana sa statusom na čekanju i čeka potvrdu upravnika. Ostali korisnici je ne vide." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Administrator bira opciju unosa zgrade&lt;br&gt;2. Administrator unosi šifru, ulicu, broj, naselje, grad, državu, broj spratova i JMBG upravnika&lt;br&gt;3. Administrator potvrđuje unos&lt;br&gt;4. Sistem proverava unos&lt;br&gt;5. Sistem kreira zgradu sa statusom na čekanju&lt;br&gt;6. Sistem prikazuje poruku o uspešnom unosu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="244" width="780" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Neispravan unos&lt;/b&gt;&lt;br&gt;1. Neko polje nije popunjeno, broj spratova nije ceo broj veći od nule ili polje sadrži znak |&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Administrator ispravlja unos" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="426" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" value="&lt;b&gt;Alternativni tok B: Šifra zgrade već postoji&lt;/b&gt;&lt;br&gt;1. Sistem utvrđuje da zgrada sa unetom šifrom već postoji&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Administrator unosi drugu šifru" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="528" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3" value="&lt;b&gt;Alternativni tok C: Upravnik ne postoji&lt;/b&gt;&lt;br&gt;1. Sistem utvrđuje da ne postoji upravnik sa unetim JMBG-om&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Administrator unosi ispravan JMBG" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="630" width="780" height="92" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Prikaz zahteva" id="uc-prikaz_zahteva">
+    <mxGraphModel dx="1056" dy="563" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" value="Prikaz zahteva" vertex="1">
+          <mxGeometry height="90" width="190" x="50" y="30" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1">
+            <mxGeometry height="30" width="200" x="270" y="60" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem i ima ulogu upravnika." vertex="1">
+          <mxGeometry height="32" width="780" x="30" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="post" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Posledica: &lt;/b&gt;Prikazani su zahtevi za pristup koji su na čekanju ili potvrđeni, za odobrene zgrade upravnika." vertex="1">
+          <mxGeometry height="52" width="780" x="30" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="main" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira opciju prikaza zahteva&lt;br&gt;2. Sistem prikazuje zahteve na čekanju i potvrđene zahteve za sve njegove zgrade (zgrada, stanar, JMBG, stan, datum, status)" vertex="1">
+          <mxGeometry height="92" width="780" x="30" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" value="&lt;b&gt;Alternativni tok A: Izbor zgrade&lt;/b&gt;&lt;br&gt;1. Upravnik bira jednu od svojih zgrada&lt;br&gt;2. Sistem prikazuje samo zahteve za izabranu zgradu" vertex="1">
+          <mxGeometry height="72" width="780" x="30" y="346" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Filtriranje zahteva" id="uc-filtriranje_zahteva">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Filtriranje zahteva" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Upravnik je prikazao zahteve." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Prikazani su samo zahtevi izabranog statusa." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira status zahteva (na čekanju ili potvrđeni)&lt;br&gt;2. Sistem prikazuje samo zahteve izabranog statusa" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Prikaz svih zahteva&lt;/b&gt;&lt;br&gt;1. Upravnik bira prikaz svih zahteva&lt;br&gt;2. Sistem prikazuje zahteve na čekanju i potvrđene zahteve" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="306" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Potvrda zahteva" id="uc-potvrda_zahteva">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Potvrda zahteva" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Upravnik je prikazao zahteve i postoji zahtev na čekanju." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Zahtev je potvrđen." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira zahtev na čekanju&lt;br&gt;2. Upravnik potvrđuje zahtev&lt;br&gt;3. Sistem menja status zahteva u potvrđen&lt;br&gt;4. Sistem osvežava prikaz i prikazuje poruku o uspehu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Zahtev nije na čekanju&lt;/b&gt;&lt;br&gt;1. Upravnik bira zahtev koji nije na čekanju&lt;br&gt;2. Sistem onemogućava potvrdu zahteva" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="346" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Odbijanje zahteva" id="uc-odbijanje_zahteva">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Odbijanje zahteva" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Upravnik je prikazao zahteve i postoji zahtev na čekanju." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Zahtev je odbijen, a obrazloženje je sačuvano i vidljivo stanaru." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira zahtev na čekanju&lt;br&gt;2. Upravnik unosi obrazloženje odbijanja&lt;br&gt;3. Upravnik odbija zahtev&lt;br&gt;4. Sistem menja status zahteva u odbijen i čuva obrazloženje&lt;br&gt;5. Sistem uklanja zahtev sa liste upravnika i prikazuje poruku o uspehu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Obrazloženje nije uneto&lt;/b&gt;&lt;br&gt;1. Upravnik odbija zahtev bez obrazloženja&lt;br&gt;2. Sistem prikazuje poruku da je obrazloženje obavezno&lt;br&gt;3. Upravnik unosi obrazloženje" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="366" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" value="&lt;b&gt;Alternativni tok B: Obrazloženje sadrži zabranjen znak&lt;/b&gt;&lt;br&gt;1. Obrazloženje sadrži znak |&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Upravnik ispravlja obrazloženje" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="468" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3" value="&lt;b&gt;Alternativni tok C: Zahtev nije na čekanju&lt;/b&gt;&lt;br&gt;1. Upravnik bira zahtev koji nije na čekanju&lt;br&gt;2. Sistem onemogućava odbijanje zahteva" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="570" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Prikaz svojih zgrada" id="uc-prikaz_zgrada">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Prikaz svojih zgrada" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem i ima ulogu upravnika." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Prikazane su zgrade upravnika koje su na čekanju ili odobrene." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira opciju prikaza svojih zgrada&lt;br&gt;2. Sistem prikazuje tabelu zgrada u kojima je on upravnik, sa statusom na čekanju ili odobren" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Upravnik nema zgrada&lt;/b&gt;&lt;br&gt;1. Sistem ne pronalazi nijednu zgradu upravnika&lt;br&gt;2. Sistem prikazuje praznu tabelu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="306" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Potvrda zgrade" id="uc-potvrda_zgrade">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Potvrda zgrade" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Upravnik je prikazao svoje zgrade i postoji zgrada na čekanju koju je uneo administrator." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Zgrada je odobrena i vidljiva svim korisnicima, a upravnik prima zahteve za pristup toj zgradi." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="202" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira zgradu na čekanju&lt;br&gt;2. Upravnik potvrđuje zgradu&lt;br&gt;3. Sistem menja status zgrade u odobren&lt;br&gt;4. Sistem osvežava prikaz i prikazuje poruku o uspehu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="264" width="780" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Zgrada nije na čekanju&lt;/b&gt;&lt;br&gt;1. Upravnik bira zgradu koja nije na čekanju&lt;br&gt;2. Sistem onemogućava potvrdu zgrade" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="386" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Odbijanje zgrade" id="uc-odbijanje_zgrade">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Odbijanje zgrade" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Upravnik je prikazao svoje zgrade i postoji zgrada na čekanju koju je uneo administrator." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Zgrada je odbijena, ostaje nevidljiva ostalim korisnicima i nestaje sa liste upravnika." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="202" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira zgradu na čekanju (administrator ga je pogrešno povezao sa tom zgradom)&lt;br&gt;2. Upravnik odbija zgradu&lt;br&gt;3. Sistem menja status zgrade u odbijen&lt;br&gt;4. Sistem osvežava prikaz i prikazuje poruku o uspehu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="264" width="780" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Zgrada nije na čekanju&lt;/b&gt;&lt;br&gt;1. Upravnik bira zgradu koja nije na čekanju&lt;br&gt;2. Sistem onemogućava odbijanje zgrade" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="386" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Unos stana" id="uc-unos_stana">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Unos stana" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem, ima ulogu upravnika i ima bar jednu odobrenu zgradu." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Stan je upisan u izabranu zgradu." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="202" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Upravnik bira opciju unosa stana&lt;br&gt;2. Upravnik bira jednu od svojih odobrenih zgrada&lt;br&gt;3. Upravnik unosi broj stana, opis, broj soba i maksimalan broj stanara&lt;br&gt;4. Upravnik potvrđuje unos&lt;br&gt;5. Sistem proverava unos&lt;br&gt;6. Sistem upisuje stan u izabranu zgradu&lt;br&gt;7. Sistem prikazuje poruku o uspešnom unosu i prazni polja" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="244" width="780" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Zgrada nije izabrana&lt;/b&gt;&lt;br&gt;1. Upravnik potvrđuje unos bez izabrane zgrade&lt;br&gt;2. Sistem prikazuje poruku da treba izabrati zgradu&lt;br&gt;3. Upravnik bira zgradu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="426" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" value="&lt;b&gt;Alternativni tok B: Neispravan unos&lt;/b&gt;&lt;br&gt;1. Neko polje nije popunjeno, broj stana, broj soba ili broj stanara nije ceo broj veći od nule ili opis sadrži znak |&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Upravnik ispravlja unos" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="528" width="780" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3" value="&lt;b&gt;Alternativni tok C: Broj stana već postoji u zgradi&lt;/b&gt;&lt;br&gt;1. Sistem utvrđuje da zgrada već ima stan sa unetim brojem&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Upravnik unosi drugi broj stana" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="650" width="780" height="92" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Registracija stanara" id="uc-reg_stanara">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Registracija stanara" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik nema nalog u sistemu." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Novi stanar je upisan u sistem i može da se prijavi." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Korisnik na prozoru za prijavu bira opciju registracije&lt;br&gt;2. Korisnik unosi JMBG, email, lozinku, ime, prezime i broj telefona&lt;br&gt;3. Korisnik potvrđuje registraciju&lt;br&gt;4. Sistem proverava unos i da JMBG i email nisu već zauzeti&lt;br&gt;5. Sistem kreira korisnika sa ulogom stanara&lt;br&gt;6. Sistem vraća korisnika na prozor za prijavu i prikazuje poruku o uspešnoj registraciji" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="152" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Neispravan unos&lt;/b&gt;&lt;br&gt;1. Neko polje nije popunjeno, JMBG nema tačno 13 cifara, telefon sadrži znak koji nije cifra ili polje sadrži znak |&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Korisnik ispravlja unos" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="386" width="780" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" value="&lt;b&gt;Alternativni tok B: JMBG ili email već postoji&lt;/b&gt;&lt;br&gt;1. Sistem utvrđuje da korisnik sa unetim JMBG-om ili emailom već postoji&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Korisnik unosi druge podatke" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="508" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3" value="&lt;b&gt;Alternativni tok C: Korisnik odustaje&lt;/b&gt;&lt;br&gt;1. Korisnik zatvara prozor za registraciju&lt;br&gt;2. Sistem se vraća na prozor za prijavu bez kreiranja naloga" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="610" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Podnošenje zahteva za pristup zgradi/stanu" id="uc-podnosenje">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Podnošenje zahteva za pristup zgradi/stanu" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem i ima ulogu stanara." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Kreiran je zahtev sa podacima o stanaru, zgradi, broju stana i datumu kreiranja, sa statusom na čekanju." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Stanar bira opciju podnošenja zahteva&lt;br&gt;2. Stanar bira jednu od zgrada&lt;br&gt;3. Stanar unosi broj stana&lt;br&gt;4. Sistem proverava da li je za taj stan već učlanjen neki stanar&lt;br&gt;5. Stanar potvrđuje kreiranje zahteva&lt;br&gt;6. Sistem kreira zahtev sa statusom na čekanju&lt;br&gt;7. Sistem prikazuje poruku o uspešnom kreiranju zahteva" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="244" width="780" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Za stan je već učlanjen stanar&lt;/b&gt;&lt;br&gt;1. Sistem prikazuje upozorenje da je za navedeni stan već učlanjen neki stanar (upozorenje ne sprečava kreiranje zahteva)&lt;br&gt;2. Stanar menja broj stana i nastavlja od koraka 3, ili potvrđuje zahtev uprkos upozorenju" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="426" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" value="&lt;b&gt;Alternativni tok B: Stanar odustaje&lt;/b&gt;&lt;br&gt;1. Stanar odustaje od kreiranja zahteva&lt;br&gt;2. Sistem prazni izbor zgrade i broj stana" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="528" width="780" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="alt3" value="&lt;b&gt;Alternativni tok C: Stan ne postoji u zgradi&lt;/b&gt;&lt;br&gt;1. Sistem utvrđuje da u izabranoj zgradi ne postoji stan sa unetim brojem&lt;br&gt;2. Sistem prikazuje poruku o grešci&lt;br&gt;3. Stanar unosi ispravan broj stana" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="610" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt4" value="&lt;b&gt;Alternativni tok D: Stanar već ima aktivan zahtev za taj stan&lt;/b&gt;&lt;br&gt;1. Sistem utvrđuje da stanar već ima zahtev za taj stan koji je na čekanju ili potvrđen&lt;br&gt;2. Sistem prikazuje poruku o grešci" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="712" width="780" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="alt5" value="&lt;b&gt;Alternativni tok E: Zgrada nije izabrana ili broj stana nije ceo broj&lt;/b&gt;&lt;br&gt;1. Sistem prikazuje poruku o grešci&lt;br&gt;2. Stanar ispravlja unos" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="794" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Prikaz svih zahteva" id="uc-prikaz_svih_zahteva">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Prikaz svih zahteva" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Korisnik je prijavljen na sistem i ima ulogu stanara." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Prikazani su svi zahtevi stanara, bez obzira na status. Za odbijene zahteve prikazan je razlog odbijanja." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Stanar bira opciju prikaza svojih zahteva&lt;br&gt;2. Sistem prikazuje sve zahteve stanara (zgrada, stan, datum, status i razlog odbijanja kod odbijenih)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="244" width="780" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Stanar nema zahteva&lt;/b&gt;&lt;br&gt;1. Sistem ne pronalazi nijedan zahtev stanara&lt;br&gt;2. Sistem prikazuje praznu tabelu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="346" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Filtriranje svih zahteva" id="uc-filtriranje_svih">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Filtriranje svih zahteva" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Stanar je prikazao svoje zahteve." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Prikazani su samo zahtevi izabranog statusa." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Stanar bira status zahteva (na čekanju, potvrđeni ili odbijeni)&lt;br&gt;2. Sistem prikazuje samo zahteve izabranog statusa" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Prikaz svih zahteva&lt;/b&gt;&lt;br&gt;1. Stanar bira prikaz svih zahteva&lt;br&gt;2. Sistem prikazuje zahteve svih statusa" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="306" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Povlačenje zahteva" id="uc-povlacenje">
+    <mxGraphModel dx="1050" dy="572" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Povlačenje zahteva" style="ellipse;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="190" height="90" as="geometry" />
+        </mxCell>
+        <UserObject label="Nazad na dijagram" link="data:page/id,uc-main" id="back">
+          <mxCell style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#0000EE;fontStyle=4;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+            <mxGeometry x="270" y="60" width="200" height="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="pre" value="&lt;b&gt;Preduslov: &lt;/b&gt;Stanar je prikazao svoje zahteve i postoji zahtev na čekanju." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="150" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="post" value="&lt;b&gt;Posledica: &lt;/b&gt;Zahtev je obrisan iz sistema." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="182" width="780" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;b&gt;Osnovni tok:&lt;/b&gt;&lt;br&gt;1. Stanar bira zahtev na čekanju&lt;br&gt;2. Stanar pokreće povlačenje zahteva&lt;br&gt;3. Sistem traži potvrdu povlačenja&lt;br&gt;4. Stanar potvrđuje povlačenje&lt;br&gt;5. Sistem briše zahtev i osvežava prikaz" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="224" width="780" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1" value="&lt;b&gt;Alternativni tok A: Stanar odustaje&lt;/b&gt;&lt;br&gt;1. Stanar odbija potvrdu povlačenja&lt;br&gt;2. Zahtev ostaje u sistemu" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="366" width="780" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="alt2" value="&lt;b&gt;Alternativni tok B: Zahtev nije na čekanju&lt;/b&gt;&lt;br&gt;1. Stanar bira zahtev koji nije na čekanju&lt;br&gt;2. Sistem onemogućava povlačenje zahteva" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=14;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="448" width="780" height="72" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
